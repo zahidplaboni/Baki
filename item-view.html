@@ -26,6 +26,10 @@
   .sum span { font-size: 10.5px; color: #64748b; }
   .prow { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid #f1f5f9; }
   .prow:last-child { border-bottom: none; }
+  .prow.click { cursor: pointer; }
+  .pnm i { font-style: normal; color: #94a3b8; font-size: 12px; font-weight: 700; }
+  .pdet { background: #fff7ed; border-radius: 10px; margin: 0 0 9px 44px; padding: 6px 10px 8px; font-size: 11px; color: #7c2d12; }
+  .pdet div { display: flex; justify-content: space-between; gap: 8px; padding: 2px 0; }
   .av { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, #818cf8, #6366f1); color: #fff; font-weight: 900; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; }
   .av img { width: 100%; height: 100%; object-fit: cover; }
   .pnm { flex: 1; min-width: 0; }
@@ -74,6 +78,8 @@
   let LANG = (localStorage.getItem('itemViewLang') || 'bn');
   let DATA = null;
   let TAB = null;
+  const ROPEN = new Set();
+  window.toggleRow = function (key) { if (ROPEN.has(key)) ROPEN.delete(key); else ROPEN.add(key); renderContent(); };
   const verifiedKey = 'ivVerified_' + linkId;
 
   function t(bn, en) { return LANG === 'en' ? en : bn; }
@@ -214,15 +220,21 @@
           <div class="ptag due">${o.due} ৳</div>
         </div>`).join('') + `</div>` : ''}
 
-      <div class="card"><h3>🧾 ${t('কে কত নিয়েছে', 'Who took how much')}</h3>` + (rows.length ? rows.map(r => `
-        <div class="prow">
+      <div class="card"><h3>🧾 ${t('কে কত নিয়েছে', 'Who took how much')}</h3>` + (rows.length ? rows.map((r, ri) => {
+        const key = r.phone || (r.name + '_' + ri), open = ROPEN.has(key);
+        const hasEntries = r.entries && r.entries.length > 1;
+        const det = (open && r.entries) ? `<div class="pdet">` + r.entries.map(e => `
+          <div><span>${esc(e.dt)}</span><span>${e.qty ? e.qty + (it.unit ? ' ' + esc(unitTxt(it.unit)) : '') : ''}</span><span>${e.tag === 'cash' ? '💵 ' + t('নগদ', 'Cash') : (e.tag === 'paid' ? '✅ ' + t('শোধ', 'Paid') : '📒 ' + e.due + ' ৳')}</span></div>`).join('') + `</div>` : '';
+        return `
+        <div class="prow${hasEntries ? ' click' : ''}" ${hasEntries ? `onclick="toggleRow('${esc(key).replace(/'/g, "\\'")}')"` : ''}>
           <div class="av">${avatarHtml(r, d.showPhoto)}</div>
-          <div class="pnm"><b>${esc(r.name)}</b><small>${showPh && r.phone ? '📞 ' + esc(r.phone) + ' · ' : ''}${esc(r.dt)}</small></div>
+          <div class="pnm"><b>${esc(r.name)} ${hasEntries ? `<i>${open ? '▾' : '›'}</i>` : ''}</b><small>${showPh && r.phone ? '📞 ' + esc(r.phone) + ' · ' : ''}${r.entries ? r.entries.length + ' ' + t('বার', 'times') : ''}</small></div>
           <div style="text-align:right">
             <div style="font-size:12.5px;font-weight:700">${r.qty ? r.qty + (it.unit ? ' ' + esc(unitTxt(it.unit)) : '') : ''}</div>
             <div class="ptag ${r.tag === 'cash' ? 'cash' : (r.tag === 'paid' ? 'paid' : 'due')}">${r.tag === 'cash' ? '💵 ' + t('নগদ', 'Cash') : (r.tag === 'paid' ? '✅ ' + t('শোধ', 'Paid') : '📒 ' + r.due + ' ৳')}</div>
           </div>
-        </div>`).join('') : `<p style="text-align:center;color:#64748b;font-size:13px">${t('এখনো কোনো বিক্রি নেই', 'No sales yet')}</p>`) + `</div>
+        </div>${det}`;
+      }).join('') : `<p style="text-align:center;color:#64748b;font-size:13px">${t('এখনো কোনো বিক্রি নেই', 'No sales yet')}</p>`) + `</div>
 
       <div class="foot">🔄 ${t('সর্বশেষ হালনাগাদ', 'Last updated')}: ${fmtAgo(d.updatedAt)}</div>
       <button class="refresh-btn" onclick="fetchData()">🔄 ${t('রিফ্রেশ করুন', 'Refresh')}</button>
