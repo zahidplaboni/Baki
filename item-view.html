@@ -230,7 +230,7 @@
         </div>`).join('') + `</div>` : ''}
 
       <div class="card"><h3>🧾 ${t('কে কত নিয়েছে', 'Who took how much')}</h3>` + (rows.length ? rows.map((r, ri) => {
-        const key = r.phone || (r.name + '_' + ri), open = ROPEN.has(key);
+        const key = ri + '_' + (r.phone || r.name), open = ROPEN.has(key);
         const hasEntries = r.entries && r.entries.length > 0;
         const det = (open && r.entries) ? `<div class="pdet">` + r.entries.map(e => `
           <div><span>${esc(e.dt)}</span><span>${e.qty ? e.qty + (it.unit ? ' ' + esc(unitTxt(it.unit)) : '') : ''}</span><span>${e.tag === 'cash' ? '💵 ' + t('নগদ', 'Cash') : (e.tag === 'paid' ? '✅ ' + t('শোধ', 'Paid') : '📒 ' + e.due + ' ৳')}</span></div>`).join('') + `</div>` : '';
