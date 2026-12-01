@@ -8,7 +8,7 @@
   * { box-sizing: border-box; }
   body { margin: 0; background: #f1f5f9; font-family: "Noto Sans Bengali", "Segoe UI", sans-serif; color: #1e293b; padding: 16px 14px 40px; min-height: 100vh; }
   .wrap { max-width: 460px; margin: 0 auto; }
-  .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; flex-wrap: wrap; gap: 6px 10px; }
   .brand { font-weight: 900; font-size: 15px; color: #4f46e5; }
   .lang-btn { background: #fff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 6px 14px; font-size: 12px; font-weight: 800; cursor: pointer; color: #475569; }
   .hero { background: linear-gradient(135deg, #ea580c, #c2410c); color: #fff; border-radius: 18px; padding: 18px; margin-bottom: 14px; box-shadow: 0 8px 20px rgba(194,65,12,.25); }
@@ -64,6 +64,7 @@
 <div class="wrap">
   <div class="topbar">
     <div class="brand">📖 বাকি খাতা</div>
+    <div class="top-upd" id="topUpd" style="display:none"><span id="topUpdTime"></span><button onclick="fetchData()" id="topUpdBtn"></button></div>
     <button class="lang-btn" id="langBtn" onclick="toggleLang()">English</button>
   </div>
   <div id="app">
@@ -125,9 +126,19 @@
     return out;
   }
 
+  function syncTopUpd(show) {
+    const box = document.getElementById('topUpd');
+    if (!box) return;
+    if (!show || !DATA || typeof DATA !== 'object') { box.style.display = 'none'; return; }
+    box.style.display = 'flex';
+    document.getElementById('topUpdTime').textContent = '🔄 ' + fmtAgo(DATA.updatedAt);
+    document.getElementById('topUpdBtn').textContent = '↻ ' + t('রিফ্রেশ', 'Refresh');
+  }
+
   function renderPinScreen(err) {
     const el = document.getElementById('app');
     document.getElementById('langBtn').textContent = t('English', 'বাংলা');
+    syncTopUpd(false);
     el.innerHTML = `
       <div class="pin-wrap">
         <div class="em">🔒</div>
@@ -177,14 +188,13 @@
   function renderContent() {
     const el = document.getElementById('app');
     document.getElementById('langBtn').textContent = t('English', 'বাংলা');
+    syncTopUpd(true);
     const d = DATA;
     const items = d.items || [];
     if (!items.length) {
       el.innerHTML = `
         <div class="hero"><div class="shop">🏪 ${esc(d.shopName || '')}</div><div class="item">👁️ ${esc(d.viewerName || '')}</div></div>
-        <div class="card"><p style="text-align:center;color:#64748b">${t('এখনো কোনো পণ্য দেখার অনুমতি দেওয়া হয়নি।', 'No product access has been given yet.')}</p></div>
-        <div class="foot">🔄 ${t('সর্বশেষ হালনাগাদ', 'Last updated')}: ${fmtAgo(d.updatedAt)}</div>
-        <button class="refresh-btn" onclick="fetchData()">🔄 ${t('রিফ্রেশ করুন', 'Refresh')}</button>`;
+        <div class="card"><p style="text-align:center;color:#64748b">${t('এখনো কোনো পণ্য দেখার অনুমতি দেওয়া হয়নি।', 'No product access has been given yet.')}</p></div>`;
       return;
     }
     if (!TAB || !items.some(it => it.name === TAB)) TAB = items[0].name;
@@ -197,7 +207,6 @@
       </div>
       <div class="tab-row">
         <div class="tabs">${items.map(x => `<span class="${x.name === TAB ? 'on' : ''}" onclick="pickTab('${esc(x.name).replace(/'/g, "\\'")}')">${esc(itemLabel(x))}</span>`).join('')}</div>
-        <div class="top-upd" title="${t('সর্বশেষ হালনাগাদ', 'Last updated')}: ${fmtAgo(d.updatedAt)}"><span>🔄 ${fmtAgo(d.updatedAt)}</span><button onclick="fetchData()">↻ ${t('রিফ্রেশ', 'Refresh')}</button></div>
       </div>
       <div class="card">
         <div class="sum">
@@ -235,14 +244,12 @@
           </div>
         </div>${det}`;
       }).join('') : `<p style="text-align:center;color:#64748b;font-size:13px">${t('এখনো কোনো বিক্রি নেই', 'No sales yet')}</p>`) + `</div>
-
-      <div class="foot">🔄 ${t('সর্বশেষ হালনাগাদ', 'Last updated')}: ${fmtAgo(d.updatedAt)}</div>
-      <button class="refresh-btn" onclick="fetchData()">🔄 ${t('রিফ্রেশ করুন', 'Refresh')}</button>
     `;
     el.innerHTML = html;
   }
 
   function renderState(kind) {
+    syncTopUpd(false);
     const el = document.getElementById('app');
     if (kind === 'invalid') el.innerHTML = `<div class="state"><div class="em">🔗</div><div>${t('লিংকটি সঠিক নয়।', 'This link is not valid.')}</div></div>`;
     else if (kind === 'notfound') el.innerHTML = `<div class="state"><div class="em">🚫</div><div>${t('এই লিংক আর সক্রিয় নেই। দোকান মালিকের সাথে যোগাযোগ করুন।', 'This link is no longer active. Please contact the shop owner.')}</div></div>`;
