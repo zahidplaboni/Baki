@@ -25,6 +25,7 @@ Object.assign(EN_DICT, {"📧 ইমেইল লাইসেন্সে নি
 Object.assign(EN_DICT, {"🚫 এই অ্যাকাউন্ট ব্লক করা আছে — পাসওয়ার্ড পরিবর্তন বন্ধ। মালিকের সাথে যোগাযোগ করুন।":"🚫 This account is blocked — password change is disabled. Please contact the owner.","🚫 অ্যাকাউন্ট ব্লক করা আছে":"🚫 Account is blocked"});
 
 Object.assign(EN_DICT, {"বার্তার ভাষা:":"Message language:"});
+Object.assign(EN_DICT, {"🖼️ কাস্টমারের ছবি দেখতে পারবে":"🖼️ Can see customers' photos","🔒 পিন দিয়ে সুরক্ষিত রাখুন":"🔒 Keep protected with a PIN","নতুন পিন দিতে চাইলে লিখুন (না হলে ফাঁকা রাখুন)":"Type a new PIN if you want one (leave empty otherwise)","✅ আপডেট করুন":"✅ Update","এই তদারকি লিংক বন্ধ করবেন? পুরনো লিংকে আর কেউ ঢুকতে পারবে না।":"Close this viewer link? No one will be able to use the old link any more.","🔗 তদারকি লিংক (পিন দিয়ে সুরক্ষিত)":"🔗 Viewer link (PIN protected)","— উপরের অনুমতি অনুযায়ী, লগইন ছাড়াই এই লিংকে দেখতে পারবে; শুধু আপনার দেওয়া পিন লাগবে":"— based on the permissions above, this link can be viewed without logging in; only the PIN you set is needed","💬 শেয়ার":"💬 Share","🗑️ বন্ধ":"🗑️ Close","৪ ডিজিটের পিন দিন (যেমন: 2580)":"Enter a 4-digit PIN (e.g. 2580)","🔗 লিংক তৈরি করুন":"🔗 Create link","৪ ডিজিটের পিন দিন (শুধু সংখ্যা, ৪ অঙ্ক)":"Enter a 4-digit PIN (numbers only)","৪ ডিজিটের একটা পিন দিন":"Enter a 4-digit PIN","⚠️ পিন বন্ধ করলে লিংকে ঢুকলেই সবাই পূর্ণ হিসাব (নাম-নম্বরসহ) দেখতে পারবে, কোনো পিন ছাড়াই। চালিয়ে যাবেন?":"⚠️ If you turn off the PIN, anyone who opens the link will see the full account (name & number) with no PIN needed. Continue?","✅ আপডেট হয়েছে":"✅ Updated"});
 Object.assign(EN_DICT, {"📝 নোট (শুধু মালিক)":"📝 Note (owner only)","📞 হোয়াটসঅ্যাপ নম্বর (কোডসহ):":"📞 WhatsApp number (with country code):","⚙️ আইটেম ম্যানেজ":"⚙️ Manage items"});
 Object.assign(EN_DICT, {"আপনার ব্যবসার সারসংক্ষেপ": "Your business summary", "পরিশোধিত কাস্টমার": "Customers fully paid", "বাকি আছে": "Have due", "বিক্রির হিসাব": "Sales summary", "🌙 দিনের হিসাব মেলান": "🌙 Close the day", "গতকাল": "Yesterday", "গত ৭ দিন": "Last 7 days", "এই মাস": "This month", "গত মাস": "Last month", "📅 তারিখ বাছুন": "📅 Pick a date", "নগদ বিক্রি": "Cash sales", "বাকিতে বিক্রি": "Credit sales", "বাকি আদায় (জমা)": "Dues collected (payments)", "মোট বিক্রি": "Total sales", "এই সময়ে কোনো বিক্রি নেই": "No sales in this period", "যাদের সবচেয়ে বেশি বাকি": "Highest dues", "মাল তোলা, বিক্রি ও এখন কত আছে": "Stock in, sold and what is left", "📤 স্টকের হিসাব পাঠান": "📤 Send stock report", "মোট তোলা": "Total received", "এখন আছে": "In stock now", "মাল তোলা (দোকানে উঠেছে)": "Stock in (received at shop)", "কোন আইটেম:": "Which item:", "কত উঠলো:": "How much received:", "✅ স্টকে যোগ করুন": "✅ Add to stock", "মাল তোলার তালিকা": "Stock-in list", "কার্টুন": "carton", "পিস": "pc", "প্যাকেট": "packet", "কেস": "case", "(কার্টুন)": "(carton)", "(পিস)": "(pc)", "(প্যাকেট)": "(packet)", "⚠️ কম (5 বা কম)": "⚠️ Low (5 or less)", "যেমন: ৫০": "e.g. 50", "👥 নতুন ইউজার যোগ করুন": "👥 Add new user", "ইউজারের ধরন:": "User type:", "এন্ট্রি করতে পারবে": "Can make entries", "👁️ তদারকি": "👁️ Viewer", "শুধু দেখবে": "View only", "💡 স্টাফ পরে নিজের পাসওয়ার্ড ও সিকিউরিটি প্রশ্ন বদলাতে পারবে।": "💡 The staff member can change their own password and security question later.", "যেমন: রহিম": "e.g. Rahim", "👥 স্টাফ তালিকা": "👥 Staff list", "➕ নতুন স্টাফ যোগ করুন": "➕ Add new staff", "📸 আপনার ছবি দিন": "📸 Add your photo", "🏪 দোকানের তথ্য পরিবর্তন": "🏪 Edit shop details", "🔒 পরিবর্তনের জন্য পাসওয়ার্ড দিন": "🔒 Enter password to make changes", "মোবাইল নম্বর:": "Mobile number:", "ঠিকানা:": "Address:", "📝 কাস্টমার নোট (শুধু মালিক)": "📝 Customer note (owner only)", "⚠️ এই নোট শুধু মালিকের দেখার জন্য।": "⚠️ This note is for the owner only.", "✏️ হিসাব এডিট করুন": "✏️ Edit entry", "✏️ নাম ও নম্বর পরিবর্তন": "✏️ Change name & number", "ধাপ ১ — সিকিউরিটি প্রশ্ন যাচাই": "Step 1 — Verify security question", "হিন্ট: উত্তর শুরু হয়": "Hint: the answer starts with", "দিয়ে": "", "আপনার উত্তর:": "Your answer:", "যাচাই করুন": "Verify", "উত্তর লিখুন": "Type the answer", "🔐 লেনদেনের পাসওয়ার্ড পরিবর্তন": "🔐 Change transaction password", "বর্তমান লেনদেন পাসওয়ার্ড:": "Current transaction password:", "নতুন লেনদেন পাসওয়ার্ড:": "New transaction password:", "নতুন পাসওয়ার্ড আবার:": "New password again:", "🛡️ সিকিউরিটি প্রশ্ন সেট করুন": "🛡️ Set security question", "পাসওয়ার্ড ভুলে গেলে এই প্রশ্নের উত্তর দিয়ে নতুন পাসওয়ার্ড সেট করতে পারবেন।": "If you forget your password, you can set a new one by answering this question.", "প্রশ্ন নির্বাচন করুন:": "Choose a question:", "প্রশ্নের উত্তর:": "Answer:", "🔓 পাসওয়ার্ড ভুলে গেছেন?": "🔓 Forgot your password?", "ধাপ ১ — ইউজারনেম দিন": "Step 1 — Enter username", "যার পাসওয়ার্ড ভুলে গেছেন তার ইউজারনেম লিখুন": "Enter the username of the account whose password you forgot", "পরবর্তী →": "Next →", "⚠️ নিশ্চিত করুন": "⚠️ Please confirm", "✏️ আইটেম সেটিংস": "✏️ Item settings", "— ঐচ্ছিক। ফাঁকা = বন্ধ": "— optional. Empty = off", "— কার্টুন/পিস/প্যাকেট। বেছে নিন": "— carton / piece / packet. Choose one", "📦 স্টক রাখুন": "📦 Keep stock", "🔴 যাদের বাকি আছে": "🔴 With dues", "👥 সবার হিসাব": "👥 Everyone", "কেউ না": "None", "ব্যাক করলে নিজে থেকে পরেরজন খুলুক": "Open the next person automatically when I go back", "শুরু চাপলে প্রথমজনের WhatsApp খুলবে।": "Pressing Start opens WhatsApp for the first person.", "চেপে": "Press", "ব্যাক": "Back", "চাপুন। ফিরে এসে \"পরের জন\" বাটন চাপলে (বা টিক দিলে নিজে থেকে) পরেরজন খুলবে।": ". Come back and press \"Next person\" (or tick the box above to do it automatically) to open the next one.", "▶ একটানা পাঠানো শুরু করুন": "▶ Start sending one by one", "📄 সব কাস্টমারের হিসাব (PDF)": "📄 All customers report (PDF)", "কোন পণ্যের হিসাব চাই:": "Which item do you want:", "✅ সব পণ্য": "✅ All items", "📁 হিস্টোরিসহ (পরিশোধ হয়ে যাওয়া পুরনো হিসাব)": "📁 Include history (old settled accounts)", "🔴 শুধু যাদের বাকি আছে": "🔴 Only those with dues", "তারিখ (ঐচ্ছিক):": "Date (optional):", "💡 PDF তৈরি হলে সেভ/শেয়ার করার বাটন আসবে।": "💡 Save/share buttons will appear once the PDF is ready.", "📄 PDF বানান": "📄 Create PDF", "✅ PDF তৈরি হয়েছে": "✅ PDF is ready", "📤 শেয়ার / সেভ (WhatsApp, ফাইল…)": "📤 Share / Save (WhatsApp, file…)", "⬇️ ডাউনলোড": "⬇️ Download", "🖨️ প্রিন্ট স্ক্রিনে খুলুন": "🖨️ Open print screen", "কাকে দেবেন:": "Send to:", "নোটিশ:": "Notice:", "📤 নোটিশ পাঠান": "📤 Send notice", "আগের নোটিশ:": "Previous notices:", "যেমন: আজ আমি বাইরে আছি। বিকালে ২০ কার্টুন মাল আসবে, ১২,০০০ টাকা দিয়ে রিসিভ করে নিও।": "e.g. I am out today. 20 cartons of stock arrive in the evening; receive them and pay 12,000 Tk.", "✂️ ছবি ঠিক করুন": "✂️ Adjust photo", "☝️ ছবি টেনে সরান  ·  নিচের স্লাইডারে বড়-ছোট করুন": "☝️ Drag the photo to move · use the slider to zoom", "✅ ঠিক আছে": "✅ OK", "☁️ ক্লাউড সিঙ্ক": "☁️ Cloud sync", "☁️ দোকানে যুক্ত হন": "☁️ Join a shop", "মালিকের কাছ থেকে": "Get the", "দোকান কোড": "shop code", "দোকান কোড:": "Shop code:", "নিন (সেটিংস → ক্লাউড সিঙ্ক)। যুক্ত হলে নিজের ইউজারনেম-পাসওয়ার্ডে লগইন করবেন।": "from the owner (Settings → Cloud sync). After joining, log in with your own username and password.", "☁️ যুক্ত হন": "☁️ Join", "💸 টাকা দিলাম": "💸 I paid", "কত টাকা দিলেন:": "How much did you pay:", "যেমন: ৩১৫০": "e.g. 3150", "📤 কোন আইটেমের হিসাব পাঠাবেন?": "📤 Which item report to send?", "📄 হিসাব দেখুন": "📄 View report", "📤 সরবরাহকারীর হিসাব": "📤 Supplier statement", "📋 কপি": "📋 Copy", "💾 ব্যাকআপ নেওয়ার সময় হয়েছে": "💾 Time to take a backup", "পরে": "Later", "💾 এখনই ব্যাকআপ নিন": "💾 Back up now", "💵 ক্যাশ গুনে হাতে পেয়েছেন কত:": "💵 Cash counted in hand:", "যেমন: ৩৫০০": "e.g. 3500", "👁️ দেখার অনুমতি": "👁️ View permission", "কোন কোন পণ্য দেখতে পারবে?": "Which items can they see?", "📞 কাস্টমারের মোবাইল নম্বর দেখতে পারবে": "📞 Can see customers' mobile numbers", "সিকিউরিটি প্রশ্ন যাচাই করে বদলান": "Verify security question to change", "লেনদেনের পাসওয়ার্ড": "Transaction password", "শুধু মালিক পরিবর্তন করতে পারবেন": "Only the owner can change this", "ফিঙ্গারপ্রিন্ট লগইন": "Fingerprint login", "শুধু APK অ্যাপে চলে": "Works only in the APK app", "সিকিউরিটি প্রশ্ন": "Security question", "পাসওয়ার্ড রিকভারির প্রশ্ন সেট করুন": "Set the password recovery question", "🗑️ ডিলিট লগ (শুধু মালিক)": "🗑️ Delete log (owner only)", "🧹 পুরোনো লগ নিজে মুছুক:": "🧹 Auto-clear old logs:", "⚠️ ফোনের স্টোরেজ ভর্তি, ডেটা সেভ হয়নি!": "⚠️ Phone storage is full, data was not saved!", "ছবি ডিলিট করুন বা ব্যাকআপ নিয়ে রাখুন।": "Delete photos or take a backup.", "🔒 এই কাজটি শুধু মালিক করতে পারবেন।": "🔒 Only the owner can do this.", "লগআউট করতে চান?": "Do you want to log out?", "শুধু ছবি দিন": "Please choose an image only", "ছবি ১৫ MB এর কম হতে হবে": "The photo must be under 15 MB", "ছবিটি খোলা যায়নি": "The photo could not be opened", "❌ আপনার সিকিউরিটি প্রশ্ন সেট করা নেই।": "❌ Your security question is not set.", "আগে \"সিকিউরিটি প্রশ্ন সেট\" থেকে প্রশ্ন সেট করুন।": "First set a question from \"Set security question\".", "✅ পাসওয়ার্ড সফলভাবে পরিবর্তন হয়েছে!": "✅ Password changed successfully!", "✅ সিকিউরিটি প্রশ্ন সেভ হয়েছে!": "✅ Security question saved!", "❌ অ্যাকাউন্ট খুঁজে পাওয়া যায়নি": "❌ Account not found", "❌ আপনার সিকিউরিটি প্রশ্ন সেট করা নেই। সেটিংস থেকে সেট করুন।": "❌ Your security question is not set. Set it from Settings.", "ইউজারনেম:": "Username:", "নতুন পাসওয়ার্ড:": "New password:", "পাসওয়ার্ড:": "Password:", "✅ তদারকি ইউজার যোগ হয়েছে!": "✅ Viewer user added!", "✅ স্টাফ সফলভাবে যোগ হয়েছে!": "✅ Staff added successfully!", "❌ লেনদেনের পাসওয়ার্ড সেট করা নেই। সেটিংস থেকে সেট করুন।": "❌ Transaction password is not set. Set it from Settings.", "✅ লেনদেনের পাসওয়ার্ড সফলভাবে পরিবর্তন হয়েছে!": "✅ Transaction password changed successfully!", "✅ দোকানের তথ্য সেভ হয়েছে!": "✅ Shop details saved!", "✅ ডাটা রিস্টোর হয়েছে!": "✅ Data restored!", "নিরাপত্তার জন্য আবার লগইন করুন।": "Please log in again for security.", "❌ ফাইল ফরম্যাট সঠিক নয়": "❌ Invalid file format", "🔒 নোট শুধু মালিক দেখতে পারেন": "🔒 Only the owner can see notes", "🔒 ডিলিট লগ শুধু মালিক দেখতে পারেন।": "🔒 Only the owner can see the delete log.", "কোনো আইটেমে স্টক চালু নেই": "No item has stock turned on", "অন্তত একটা আইটেম বাছুন": "Choose at least one item", "📋 হিসাব কপি হয়েছে": "📋 Statement copied", "আইটেম বেছে নিন": "Choose an item", "এই নোটিশ মুছে ফেলবেন?": "Delete this notice?", "☁️ দোকানের কোড বদলানো হয়েছে। নতুন কোড দিয়ে আবার যুক্ত হন।": "☁️ The shop code has changed. Join again with the new code.", "(এখন আবার সিঙ্ক করা হচ্ছে)": "(syncing again now)", "✅ কপি হয়েছে": "✅ Copied", "কোড কপি করুন:": "Copy the code:", "কোড বদলালে সব স্টাফের ফোনে নতুন কোড দিতে হবে। এগিয়ে যাবেন?": "If you change the code, every staff phone needs the new code. Continue?", "এই ফোনে সিঙ্ক বন্ধ করবেন? ফোনের ডেটা থাকবে, ক্লাউডের ডেটাও থাকবে।": "Turn off sync on this phone? Phone data and cloud data will both stay.", "✅ এন্ট্রির পর WhatsApp বার্তার পপআপ চালু হলো": "✅ WhatsApp message popup after entries is on", "⏸️ পপআপ বন্ধ হলো": "⏸️ Popup turned off", "(অ্যাপ খোলার সুবিধা শুধু APK-তে চলে)": "(opening apps works only in the APK)", "রিচার্জের অ্যাপ এখনও বাছা নেই। সেটিংস → \"রিচার্জ অ্যাপ\" থেকে বাছুন।": "No recharge app chosen yet. Choose one from Settings → \"Recharge app\".", "\" অ্যাপটি ফোনে পাওয়া যায়নি। সেটিংসে আবার বাছুন।": "\" app was not found on the phone. Choose again in Settings.", "এই সুবিধা শুধু APK অ্যাপে চলে। ব্রাউজারে অ্যাপ বাছা যায় না।": "This feature works only in the APK app. Apps cannot be chosen in a browser.", "ফিঙ্গারপ্রিন্ট লগইন শুধু APK অ্যাপে চলে।": "Fingerprint login works only in the APK app.", "এই ফোনে আপনার ফিঙ্গারপ্রিন্ট লগইন বন্ধ করবেন?": "Turn off fingerprint login on this phone?", "⏸️ ফিঙ্গারপ্রিন্ট লগইন বন্ধ হলো": "⏸️ Fingerprint login turned off", "এই ফোনে ফিঙ্গারপ্রিন্ট সুবিধা পাওয়া যায়নি।": "Fingerprint is not available on this phone.", "আগে ফোনের সেটিংসে নিজের ফিঙ্গারপ্রিন্ট সেট করুন, তারপর এখানে চালু করুন।": "First set up your fingerprint in the phone settings, then turn it on here.", "👆 ফিঙ্গারপ্রিন্ট শুধু এই অ্যাপে ঢোকার (লগইন) জন্য।": "👆 Fingerprint is only for logging in to this app.", "লেনদেন, পিন বা পাসওয়ার্ড বদলের জন্য নয়।": "Not for transactions, PINs or password changes.", "মনে রাখবেন: এই ফোনে যাদের ফিঙ্গারপ্রিন্ট দেওয়া আছে, সবাই এই অ্যাকাউন্টে ঢুকতে পারবে।": "Remember: anyone whose fingerprint is saved on this phone can enter this account.", "চালু করবেন?": "Turn it on?", "✅ চালু হলো। এরপর লগইন পেজে 👆 বাটন চাপলে ফিঙ্গারপ্রিন্টে ঢুকতে পারবেন।": "✅ Turned on. Next time, press the 👆 button on the login page to log in with your fingerprint.", "শুধু লগইনের জন্য — লেনদেনের পাসওয়ার্ড আগের মতোই লাগবে।": "For login only — the transaction password is still required.", "❌ ফিঙ্গারপ্রিন্ট চালু হয়নি। আবার চেষ্টা করুন।": "❌ Fingerprint was not turned on. Please try again.", "📋 নম্বর কপি হয়েছে:": "📋 Number copied:", "প্রশ্ন:": "Question:"});
 
@@ -973,7 +974,7 @@ function showLoginScreen(focusDelay) {
     const shopEl = document.getElementById('loginShopName');
     if (appData.shop.name) shopEl.innerText = '🏪 ' + appData.shop.name;
     renderSavedUsers(focusDelay);
-    fpUpdateLogin();
+    fpAutoTry();
 }
 
 
@@ -1196,6 +1197,7 @@ function doLogin() {
 }
 
 function openMainApp() {
+    LK_LAST = Date.now(); // লগইন (ফিঙ্গারপ্রিন্ট সহ) সফল হলে লক-টাইমার রিসেট, নাহলে কিছুক্ষণ পরপর আবার লক হয়ে যাবে
     LOGIN_EPOCH = currentUser ? epGet(currentUser.id) : 0;
     document.getElementById('loginScreen').classList.remove('active');
     document.getElementById('loginScreen').style.display = 'none';
@@ -1311,6 +1313,7 @@ function logoutNow() {
     document.getElementById('loginErrorBox').style.display = 'none';
     switchPage('home');
     renderSavedUsers(300);
+    fpAutoTry();
 }
 
 // ================== 4. অ্যাকাউন্ট: ইউজার মেনু, প্রোফাইল, পাসওয়ার্ড, রিকভারি ==================
@@ -2756,9 +2759,20 @@ function staffLinkItemData(name) {
         days: o.old ? Math.max(0, Math.floor((Date.now() - new Date(o.old + 'T00:00:00').getTime()) / 864e5)) : 0,
         due: Calc.r2(o.due)
     }));
-    const rowsList = rows.slice(0, 80).map(r => ({
-        name: r.c.name || '', phone: r.c.phone || '', photo: r.c.photoThumb || '', dt: r.dt || '', qty: Calc.r2(r.qty),
-        tag: r.cash ? 'cash' : (r.hist || r.due <= 0 ? 'paid' : 'due'), due: Calc.r2(r.due || 0)
+    // কাস্টমার-ভিত্তিক গ্রুপ করা হয় যাতে লিংক/পাবলিক পেজে একই কাস্টমার বারবার কিনলে লিস্ট অনেক লম্বা না হয়ে যায়
+    const rowsByC = {};
+    rows.slice(0, 200).forEach(r => {
+        const k = r.c.id || r.c.name;
+        const g = (rowsByC[k] = rowsByC[k] || {
+            name: r.c.name || '', phone: r.c.phone || '', photo: r.c.photoThumb || '', totalQty: 0, totalDue: 0, entries: []
+        });
+        g.entries.push({ dt: r.dt || '', qty: Calc.r2(r.qty), tag: r.cash ? 'cash' : (r.hist || r.due <= 0 ? 'paid' : 'due'), due: Calc.r2(r.due || 0) });
+        g.totalQty += r.qty;
+        if (!r.cash && !r.hist && r.due > 0) g.totalDue += r.due;
+    });
+    const rowsList = Object.values(rowsByC).slice(0, 80).map(g => ({
+        name: g.name, phone: g.phone, photo: g.photo, qty: Calc.r2(g.totalQty), due: Calc.r2(g.totalDue),
+        tag: g.totalDue > 0 ? 'due' : 'paid', entries: g.entries
     }));
     return { name: name, en: (it && it.en) || '', unit: u, q: Calc.r2(q), qc: Calc.r2(qc), qb: Calc.r2(qb), tk: Calc.r2(tk), got: got, dueAmt: dueAmt, remaining: stockObj ? stockObj.remaining : -1, owed: owedList, rows: rowsList };
 }
@@ -2837,7 +2851,8 @@ function buildWaMessage0(cus, totals) {
     return msg;
 }
 
-function customerCardHtml(cus, idx) {
+function customerCardHtml(cus, idx, closeBtnHtml) {
+    closeBtnHtml = closeBtnHtml || '';
     const totals = getCustomerTotals(cus);
     const owner = isOwner();
     const isPaidFull = totals.bill > 0 && totals.due <= 0;
@@ -2944,27 +2959,12 @@ function customerCardHtml(cus, idx) {
                     <h3 class="cc-name">${escapeHtml(cus.name)} ${isPaidFull ? '<span class="paid-badge">✅ পরিশোধিত</span>' : ''}</h3>
                     <div class="cc-phone"><a class="call-btn" href="${telHref(cus.phone)}" title="কল করুন" aria-label="কল করুন">📞</a> ${escapeHtml(cus.phone)} ${empCan('edit') ? `<button onclick="editP(${idx})">পরিবর্তন</button>` : ''}${owner ? ` <button class="rc-btn" onclick="rechargeGo('${escapeHtml(cus.phone).replace(/'/g, '')}')">📲 রিচার্জ</button>` : ''}</div>
                 </div>
-                ${deleteBtnHtml}
+                ${closeBtnHtml}${deleteBtnHtml}
             </div>
 
             <div class="${owner ? 'cc-action-row' : 'cc-action-row single'}">
                 <button class="cc-action-btn print" onclick="pdfCustomer(${idx})">📄 PDF</button>
                 ${noteBtnHtml}
-            </div>
-
-            ${addedByHtml}
-            ${noteDisplayHtml}
-            ${liveTableHtml}
-            ${deleteNoteHtml(cus)}
-
-            <div class="cc-summary">
-                <div class="cc-summary-row"><span>📋 মোট বিল:</span><span><b>${totals.bill} টাকা</b></span></div>
-                <div class="cc-summary-row"><span>💵 মোট জমা:</span><span style="color:#16a34a;"><b>${totals.paid} টাকা</b></span></div>
-                ${totals.disc > 0 ? `<div class="cc-summary-row"><span>🏷️ ছাড়:</span><span style="color:#d97706;"><b>${totals.disc} টাকা</b></span></div>` : ''}
-                <div class="cc-summary-row total ${isPaidFull ? 'paid-full' : 'due'}">
-                    <span>${isPaidFull ? '✅ পরিশোধিত:' : '🔴 বাকি:'}</span>
-                    <span>${Math.max(0, totals.due)} টাকা</span>
-                </div>
             </div>
 
             <button class="cc-pay-btn" onclick="openPaymentModal(${idx})">💰 টাকা জমা নিন</button>
@@ -2986,6 +2986,21 @@ function customerCardHtml(cus, idx) {
                     <button type="button" class="pt-btn" data-v="cash" onclick="setPayType(this, 'cash')">💵 নগদ</button>
                 </div>
                 <button class="btn-primary" onclick="addT(${idx})">সেভ করুন</button>
+            </div>
+
+            ${addedByHtml}
+            ${noteDisplayHtml}
+            ${liveTableHtml}
+            ${deleteNoteHtml(cus)}
+
+            <div class="cc-summary">
+                <div class="cc-summary-row"><span>📋 মোট বিল:</span><span><b>${totals.bill} টাকা</b></span></div>
+                <div class="cc-summary-row"><span>💵 মোট জমা:</span><span style="color:#16a34a;"><b>${totals.paid} টাকা</b></span></div>
+                ${totals.disc > 0 ? `<div class="cc-summary-row"><span>🏷️ ছাড়:</span><span style="color:#d97706;"><b>${totals.disc} টাকা</b></span></div>` : ''}
+                <div class="cc-summary-row total ${isPaidFull ? 'paid-full' : 'due'}">
+                    <span>${isPaidFull ? '✅ পরিশোধিত:' : '🔴 বাকি:'}</span>
+                    <span>${Math.max(0, totals.due)} টাকা</span>
+                </div>
             </div>
 
             ${historyBtnHtml}
@@ -3021,17 +3036,13 @@ function toggleCust(id, ev) {
     if (OPEN_CUS.has(id)) { try { w.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {} }
 }
 function custWrapHtml(cus, idx) {
-    const t = getCustomerTotals(cus), st = custStatus(cus, t), en = LANG === 'en';
-    const due = Math.max(0, t.due), pct = t.bill > 0 ? Math.min(100, Math.round(due * 100 / t.bill)) : 0;
+    const t = getCustomerTotals(cus), st = custStatus(cus, t);
+    const due = Math.max(0, t.due);
     const avatar = cus.photo ? `<img src="${cus.photo}" alt="">` : escapeHtml(getInitial(cus.name));
     const isOpen = OPEN_CUS.has(cus.id);
-    const strip = `<div class="cc-strip" onclick="toggleCust('${cus.id}', event)">
-            <div class="cs-top"><div><div class="cs-lbl">${en ? 'Due' : 'বাকি'}</div><div class="cs-due">${due} ৳</div></div><span class="cs-tag">${st.tag}</span></div>
-            <div class="cs-bar"><i style="width:${pct}%"></i></div>
-            <div class="cs-foot"><span>${en ? 'Last entry: ' : 'শেষ লেনদেন: '}${custAgoText(st.n)}</span><span class="cs-close">${en ? '▲ Close' : '▲ বন্ধ করুন'}</span></div>
-        </div>`;
-    let card = customerCardHtml(cus, idx);
-    card = card.replace('<div class="customer-card ', '<div class="customer-card detail ').replace(/(<div class="customer-card[^>]*>)/, '$1' + strip);
+    const closeBtn = `<button type="button" class="cc-close-btn" title="${LANG === 'en' ? 'Close' : 'বন্ধ করুন'}" onclick="toggleCust('${cus.id}', event)">✕</button>`;
+    let card = customerCardHtml(cus, idx, closeBtn);
+    card = card.replace('<div class="customer-card ', '<div class="customer-card detail ');
     return `<div class="cw${isOpen ? ' open' : ''}" id="cw-${cus.id}" style="--sc:${st.soft};--scd:${st.col};--scb:${st.bg}">
         <div class="cc-row" onclick="toggleCust('${cus.id}')">
             <div class="cr-av" style="background:${st.soft}">${avatar}<u></u></div>
@@ -3818,7 +3829,9 @@ function sortByRecent(list) {
 }
 function filterCustomers() {
     const q = document.getElementById('searchBar').value.toLowerCase().trim();
-    let list = appData.customers.filter(c => c.name.toLowerCase().startsWith(q) || c.phone.startsWith(q));
+    let list = SEARCH_PIN
+        ? appData.customers.filter(c => (c.id || c.name) === SEARCH_PIN)
+        : appData.customers.filter(c => c.name.toLowerCase().startsWith(q) || c.phone.startsWith(q));
     if (dateFilter.type !== 'all') list = list.filter(customerMatchesDateFilter);
     show(sortByRecent(list));
 }
@@ -5763,7 +5776,7 @@ function waEntryMessage0(cus, kind, e, totals) {
             body = `💵 *নগদে নেওয়া হয়েছে (বাকি নয়)*\n${item}\nটাকা — ${e.amt}\n${dl}`;
         } else {
             const before = Calc.r2(Calc.num(totals.due) - Calc.num(e.amt));
-            body = `*বাকিতে দেওয়া হয়েছে*\n${item}\n+ ${e.amt} টাকা\n${whenStr}\n\nআগের বাকি ছিল — ${before} টাকা`;
+            body = `*বাকিতে দেওয়া হয়েছে*\n${item}\n🔴 *+ ${e.amt} টাকা*\n${whenStr}\n\nআগের বাকি ছিল — ${before} টাকা`;
         }
     }
     const due = totals.due > 0 ? `🔹 আপনার মোট বাকি এখন: *${totals.due} টাকা*` : '✅ আপনার কোনো বাকি নেই।';
@@ -6064,6 +6077,21 @@ function fpUpdateLogin() {
     b.style.display = a ? 'block' : 'none';
     if (a) b.innerHTML = ICON_FP + ' <span>ফিঙ্গারপ্রিন্ট দিয়ে লগইন — ' + escapeHtml(a.name) + '</span>';
 }
+// লগইন/লক স্ক্রিন দেখা দিলে নিজে থেকেই ফিঙ্গারপ্রিন্ট ডায়লগ দেখায় (বাটনে চাপ লাগে না), অন্যান্য অ্যাপের মতো
+var fpAutoPending = false;
+function fpAutoTry() {
+    fpUpdateLogin();
+    if (fpAutoPending) return;
+    fpAutoPending = true;
+    setTimeout(() => {
+        fpAutoPending = false;
+        const passEl = document.getElementById('loginPass');
+        if (passEl && passEl.value) return; // ইউজার নিজে পাসওয়ার্ড লিখতে শুরু করলে বিরক্ত করব না
+        const a = (fpAvailable() && fpStatus() === 'ok') ? fpLoginAcc() : null;
+        if (!a) return;
+        fpLogin();
+    }, 350);
+}
 function fpLogin() {
     const a = fpLoginAcc();
     if (!a) return fpUpdateLogin();
@@ -6324,7 +6352,7 @@ function saveWaNote() {
 
 // ================== ⏱️ অটো-লক (মালিক ঠিক করে; সব ফোনে চলে) ==================
 const LOCK_OPTS = [[0, 'বন্ধ রাখুন'], [1, '১ মিনিট'], [2, '২ মিনিট'], [5, '৫ মিনিট'], [10, '১০ মিনিট'], [30, '৩০ মিনিট']];
-let LK_LAST = Date.now();
+var LK_LAST = Date.now();
 ['touchstart', 'mousedown', 'keydown', 'wheel', 'scroll'].forEach(ev => document.addEventListener(ev, () => { LK_LAST = Date.now(); }, { passive: true, capture: true }));
 function lockRowText() { const m = (appData && appData.autoLockMin) || 0; return m ? 'চালু — ' + (LOCK_OPTS.find(x => x[0] === m) || [0, m + ' মিনিট'])[1] + ' ব্যবহার না হলে লক' : 'বন্ধ — ব্যবহার না হলে নিজে লক হবে'; }
 function openAutoLock() {
@@ -6463,6 +6491,8 @@ function viewerOwed(rows) {
     rows.forEach(r => { if (r.due > 0) { const k = r.c.id || r.c.name; const o = m[k] || (m[k] = { c: r.c, due: 0, old: r.dt }); o.due = Calc.r2(o.due + r.due); if (r.dt && (!o.old || r.dt < o.old)) o.old = r.dt; } });
     return Object.values(m).sort((a, b) => b.due - a.due);
 }
+const VW_ROW_OPEN = new Set();
+function toggleVwRow(cid) { if (VW_ROW_OPEN.has(cid)) VW_ROW_OPEN.delete(cid); else VW_ROW_OPEN.add(cid); renderViewer(); }
 function vwPick(n) { vwTab = n; renderViewer(); }
 function renderViewer() {
     if (!currentUser || !currentUser.viewer) return;
@@ -6504,11 +6534,22 @@ function renderViewer() {
             return `<div class="vw-row"><div class="vw-av">${vwAvatar(o.c)}</div><div class="vw-nm"><div>${escapeHtml(o.c.name)}</div><small>${showPh && o.c.phone ? '<a href="tel:' + escapeHtml(String(o.c.phone).replace(/[^0-9+]/g, '')) + '" style="color:inherit">📞 ' + escapeHtml(o.c.phone) + '</a> · ' : ''}<span>${days} দিন আগে থেকে</span></small></div><div class="vw-q"><span class="vw-tag b">${o.due} ৳</span></div></div>`;
         }).join('') + `<div style="text-align:right;font-weight:800;padding:8px 4px 0">মোট আটকে আছে: ${tot} ৳</div></div>`;
     }
-    h += '<div class="vw-card"><div class="vw-h">কে কত নিয়েছে</div>' + (rows.map(r => {
-        const c = r.c;
-        return `<div class="vw-row"><div class="vw-av">${vwAvatar(c)}</div><div class="vw-nm"><div>${escapeHtml(c.name)}</div><small>${showPh && c.phone ? '📞 ' + escapeHtml(c.phone) + ' · ' : ''}${escapeHtml(formatDateBn(r.dt))}</small></div>` +
-            `<div class="vw-q">${r.qty ? Calc.r2(r.qty) + ' ' + u : ''}<div><span class="vw-tag ${r.cash || r.hist || r.due <= 0 ? 'c' : 'b'}">${r.cash ? '💵 নগদ' : (r.hist || r.due <= 0 ? '✅ শোধ' : '📒 বাকি ' + r.due + ' ৳')}</span></div></div></div>`;
-    }).join('') || '<p style="text-align:center;color:#64748b">এখনো কোনো বিক্রি নেই</p>') + '</div>';
+    // কাস্টমার-ভিত্তিক গ্রুপ করা, যাতে একই কাস্টমার বারবার কিনলেও লিস্ট লম্বা না হয়ে যায়; নাম চাপলে বিস্তারিত দেখা যাবে
+    const vwByC = {};
+    rows.forEach(r => {
+        const k = r.c.id || r.c.name;
+        const g = (vwByC[k] = vwByC[k] || { c: r.c, entries: [], totalQty: 0, totalDue: 0 });
+        g.entries.push(r); g.totalQty += r.qty;
+        if (!r.cash && !r.hist && r.due > 0) g.totalDue += r.due;
+    });
+    const vwGroups = Object.values(vwByC); // rows ইতিমধ্যে নতুন থেকে পুরনো সাজানো, তাই গ্রুপও সেই ক্রমেই থাকবে
+    h += '<div class="vw-card"><div class="vw-h">কে কত নিয়েছে</div>' + (vwGroups.length ? vwGroups.map(g => {
+        const c = g.c, ck = String(c.id || c.name).replace(/'/g, "\\'"), open = VW_ROW_OPEN.has(c.id || c.name);
+        const totalDue = Calc.r2(g.totalDue);
+        const badge = totalDue > 0 ? `<span class="vw-tag b">📒 বাকি ${totalDue} ৳</span>` : `<span class="vw-tag c">✅ শোধ</span>`;
+        const det = open ? `<div class="if-det">${g.entries.map(r => `<div><span>${escapeHtml(formatDateBn(r.dt))}</span><span>${r.qty ? Calc.r2(r.qty) + (u ? ' ' + u : '') : ''}</span><span>${r.cash ? '💵 নগদ' : (r.hist || r.due <= 0 ? '✅ শোধ' : '📒 ' + Calc.r2(r.due) + ' ৳')}</span></div>`).join('')}</div>` : '';
+        return `<div class="vw-row vw-click" onclick="toggleVwRow('${ck}')"><div class="vw-av">${vwAvatar(c)}</div><div class="vw-nm"><div>${escapeHtml(c.name)} <i>${open ? '▾' : '›'}</i></div><small>${showPh && c.phone ? '📞 ' + escapeHtml(c.phone) + ' · ' : ''}${g.entries.length} বার · মোট ${Calc.r2(g.totalQty)}${u ? ' ' + u : ''}</small></div><div class="vw-q">${badge}</div></div>${det}`;
+    }).join('') : '<p style="text-align:center;color:#64748b">এখনো কোনো বিক্রি নেই</p>') + '</div>';
     body.innerHTML = h;
 }
 
