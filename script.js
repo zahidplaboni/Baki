@@ -3010,6 +3010,11 @@ function customerCardHtml(cus, idx, closeBtnHtml) {
 
 // ---------- কাস্টমার তালিকা: কম্প্যাক্ট সারি (গ) + খুললে বিস্তারিত কার্ড (ক) ----------
 const OPEN_CUS = new Set();
+function closeAllCustomerCards() {
+    if (OPEN_CUS.size === 0) return;
+    OPEN_CUS.clear();
+    if (document.getElementById('list')) filterCustomers();
+}
 function custLastDt(c) { let b = ''; [].concat(c.tx || [], c.payment || []).forEach(x => { const k = String(x.dt || ''); if (k > b) b = k; }); return b; }
 function custDaysAgo(c) {
     const d = custLastDt(c); if (!/^\d{4}-\d\d-\d\d$/.test(d)) return null;
@@ -6797,5 +6802,16 @@ function bcUnknown(idx, code) {
     el.addEventListener('touchend', e => {
         const n = Date.now();
         if (n - last < 380) { last = 0; e.preventDefault(); open(); } else last = n;
+    }, { passive: false });
+})();
+
+// নিচের "হোম" বাটনে দুইবার চাপলে খোলা সব কাস্টমার কার্ড বন্ধ হবে
+(function () {
+    const el = document.getElementById('navHomeBtn'); if (!el) return;
+    let last = 0;
+    el.addEventListener('dblclick', e => { e.preventDefault(); closeAllCustomerCards(); });
+    el.addEventListener('touchend', e => {
+        const n = Date.now();
+        if (n - last < 380) { last = 0; e.preventDefault(); closeAllCustomerCards(); } else last = n;
     }, { passive: false });
 })();
