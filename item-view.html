@@ -8,9 +8,11 @@
   * { box-sizing: border-box; }
   body { margin: 0; background: #f1f5f9; font-family: "Noto Sans Bengali", "Segoe UI", sans-serif; color: #1e293b; padding: 16px 14px 40px; min-height: 100vh; }
   .wrap { max-width: 460px; margin: 0 auto; }
-  .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; flex-wrap: wrap; gap: 6px 10px; }
+  .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; gap: 8px; }
   .brand { font-weight: 900; font-size: 15px; color: #4f46e5; }
-  .lang-btn { background: #fff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 6px 14px; font-size: 12px; font-weight: 800; cursor: pointer; color: #475569; }
+  .ctrl-group { display: flex; align-items: stretch; gap: 6px; }
+  .lang-btn { background: #eef2ff; border: 1px solid #c7d2fe; border-radius: 20px; padding: 0 16px; font-size: 12px; font-weight: 800; cursor: pointer; color: #4338ca; transition: background .15s, transform .12s; box-shadow: 0 2px 6px rgba(79,70,229,.12); }
+  .lang-btn:active { transform: scale(.92); background: #e0e7ff; }
   .hero { background: linear-gradient(135deg, #ea580c, #c2410c); color: #fff; border-radius: 18px; padding: 18px; margin-bottom: 14px; box-shadow: 0 8px 20px rgba(194,65,12,.25); }
   .hero .shop { font-size: 12px; opacity: .85; font-weight: 700; }
   .hero .item { font-size: 20px; font-weight: 900; margin-top: 2px; }
@@ -40,9 +42,13 @@
   .ptag.cash { background: #dcfce7; color: #15803d; }
   .ptag.paid { background: #e0e7ff; color: #4338ca; }
   .foot { text-align: center; font-size: 11.5px; color: #94a3b8; margin-top: 10px; }
-  .top-upd { display: flex; flex: 0 0 auto; flex-wrap: nowrap; align-items: center; gap: 5px; font-size: 10px; color: #64748b; white-space: nowrap; }
+  .top-upd { display: flex; flex: 0 0 auto; flex-wrap: nowrap; align-items: center; gap: 7px; font-size: 11px; color: #475569; font-weight: 700; white-space: nowrap; background: #fff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 4px 12px 4px 4px; box-shadow: 0 2px 6px rgba(0,0,0,.05); }
   .top-upd span { white-space: nowrap; }
-  .top-upd button { flex: 0 0 auto; background: #fff7ed; color: #c2410c; border: none; border-radius: 8px; padding: 5px 9px; font-weight: 800; font-size: 11px; cursor: pointer; white-space: nowrap; line-height: 1; }
+  .icon-btn { flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%; border: none; background: linear-gradient(135deg, #fb923c, #ea580c); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 15px; line-height: 1; cursor: pointer; transition: transform .15s; padding: 0; box-shadow: 0 2px 6px rgba(234,88,12,.4); }
+  .icon-btn:active { transform: scale(.8); }
+  .icon-btn.spinning .spin-ic { animation: ivspin .7s linear infinite; }
+  .spin-ic { display: inline-block; }
+  @keyframes ivspin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
   .refresh-btn { display: block; margin: 14px auto 0; background: #fff7ed; color: #c2410c; border: none; border-radius: 12px; padding: 10px 20px; font-weight: 800; font-size: 13px; cursor: pointer; }
   .state { text-align: center; padding: 60px 20px; color: #64748b; }
   .state .em { font-size: 40px; margin-bottom: 10px; }
@@ -73,8 +79,13 @@
 <div class="wrap">
   <div class="topbar">
     <div class="brand">📖 বাকি খাতা</div>
-    <div class="top-upd" id="topUpd" style="display:none"><span id="topUpdTime"></span><button onclick="fetchData()" id="topUpdBtn"></button></div>
-    <button class="lang-btn" id="langBtn" onclick="toggleLang()">English</button>
+    <div class="ctrl-group">
+      <div class="top-upd" id="topUpd" style="display:none">
+        <button class="icon-btn" onclick="fetchData()" id="topUpdBtn" title="Refresh"><span class="spin-ic">↻</span></button>
+        <span id="topUpdTime"></span>
+      </div>
+      <button class="lang-btn" id="langBtn" onclick="toggleLang()">English</button>
+    </div>
   </div>
   <div id="app">
     <div class="card"><div class="skel" style="width:60%"></div><div class="skel" style="width:40%"></div><div class="skel" style="width:80%"></div></div>
@@ -140,8 +151,8 @@
     if (!box) return;
     if (!show || !DATA || typeof DATA !== 'object') { box.style.display = 'none'; return; }
     box.style.display = 'flex';
-    document.getElementById('topUpdTime').textContent = '🔄 ' + fmtAgo(DATA.updatedAt);
-    document.getElementById('topUpdBtn').textContent = '↻ ' + t('রিফ্রেশ', 'Refresh');
+    document.getElementById('topUpdTime').textContent = fmtAgo(DATA.updatedAt);
+    document.getElementById('topUpdBtn').title = t('রিফ্রেশ', 'Refresh');
   }
 
   function renderPinScreen(err) {
@@ -298,6 +309,7 @@
 
   window.fetchData = async function () {
     if (!shopId || !linkId) { renderState('invalid'); return; }
+    const btn = document.getElementById('topUpdBtn'); if (btn) btn.classList.add('spinning');
     try {
       const url = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents/shops/${encodeURIComponent(shopId)}/public/${encodeURIComponent(linkId)}`;
       const r = await fetch(url);
@@ -307,6 +319,7 @@
       DATA = parseFields(j.fields);
       if (canShow()) renderContent(); else renderPinScreen(false);
     } catch (e) { renderState('error'); }
+    finally { if (btn) btn.classList.remove('spinning'); }
   };
 
   fetchData();
