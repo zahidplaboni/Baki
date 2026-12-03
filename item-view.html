@@ -58,6 +58,15 @@
   .pin-err { color: #dc2626; font-size: 12.5px; margin-top: 10px; display: none; }
   .skel { background: #e2e8f0; border-radius: 8px; height: 14px; margin: 6px 0; animation: pulse 1.2s infinite ease-in-out; }
   @keyframes pulse { 0%,100%{opacity:.5} 50%{opacity:1} }
+  .sup-box { background: #fff; border-radius: 16px; padding: 16px; margin-bottom: 12px; box-shadow: 0 3px 10px rgba(0,0,0,.05); border: 1px solid #fde8d2; }
+  .sup-head { font-size: 13.5px; font-weight: 900; color: #c2410c; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+  .sup-head small { color: #94a3b8; font-weight: 700; font-size: 11px; }
+  .sup-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 0; border-bottom: 1px solid #f8fafc; font-size: 12.5px; }
+  .sup-row:last-child { border-bottom: none; }
+  .sup-row b { font-size: 13px; }
+  .sup-pend b { color: #b45309; }
+  .sup-due b { color: #dc2626; }
+  .sup-pay { display: flex; justify-content: space-between; gap: 8px; padding: 5px 0; font-size: 11.5px; color: #64748b; }
 </style>
 </head>
 <body>
@@ -180,6 +189,28 @@
     }
   };
 
+  function r2(n) { return Math.round((n || 0) * 100) / 100; }
+  function supBoxHtml(it) {
+    const s = it.sup; if (!s) return '';
+    const nm = esc(s.name || t('সরবরাহকারী', 'Supplier')), u = unitTxt(it.unit);
+    const pays = (s.pays || []).map(e => `<div class="sup-pay"><span>${esc(e.dt || '')}</span><b>${r2(e.amt)} ৳</b></div>`).join('');
+    if (!(s.price > 0)) {
+      return `<div class="sup-box"><div class="sup-head">🤝 ${nm}</div>
+        <div class="sup-row"><span>${nm} ${t('কে দেওয়া হয়েছে', 'paid so far')}</span><b style="color:#16a34a">${r2(s.paid)} ৳</b></div>${pays}</div>`;
+    }
+    const segs = s.segs || [];
+    const segHtml = segs.length > 1
+      ? segs.map(x => `<div class="sup-row"><span>${t('আদায় হয়েছে', 'Collected')} ${x.cq}${u ? ' ' + esc(u) : ''} × ${x.price}</span><b>${r2(x.cq * x.price)} ৳</b></div>`).join('')
+      : `<div class="sup-row"><span>${t('আদায় হয়েছে', 'Collected')} ${segs.length ? segs[0].cq : 0}${u ? ' ' + esc(u) : ''} × ${s.price}</span><b>${r2(s.owed)} ৳</b></div>`;
+    return `<div class="sup-box">
+      <div class="sup-head">🤝 ${nm} <small>(${t('প্রতি', 'per')} ${u ? esc(u) + ' ' : ''}${s.price} ৳)</small></div>
+      ${segHtml}
+      ${s.pendQty > 0 ? `<div class="sup-row sup-pend"><span>⏳ ${t('আদায় বাকি', 'Still to collect')} ${s.pendQty}${u ? ' ' + esc(u) : ''}</span><b>+${r2(s.pend)} ৳</b></div>` : ''}
+      <div class="sup-row"><span>${nm} ${t('কে দেওয়া হয়েছে', 'paid so far')}</span><b style="color:#16a34a">${r2(s.paid)} ৳</b></div>
+      <div class="sup-row sup-due"><span>${s.due >= 0 ? nm + ' ' + t('কে আর দিতে হবে', 'is still owed') : nm + ' ' + t('বেশি পেয়েছেন', 'was overpaid')}</span><b>${r2(Math.abs(s.due))} ৳</b></div>
+      ${pays}
+    </div>`;
+  }
   function isVerified() { try { return sessionStorage.getItem(verifiedKey) === '1'; } catch (e) { return false; } }
   function canShow() { return !!(DATA && !DATA.pinHash) || isVerified(); }
 
@@ -221,6 +252,8 @@
         </div>
         ${it.remaining >= 0 ? `<div class="sum"><div><b>${it.remaining}${it.unit ? ' ' + esc(unitTxt(it.unit)) : ''}</b><span>${t('এখন আছে', 'In stock now')}</span></div></div>` : ''}
       </div>
+
+      ${supBoxHtml(it)}
 
       ${owed.length ? `<div class="card"><h3>📒 ${t('যাদের কাছে বাকি আছে', 'Who still owes')}</h3>` + owed.map(o => `
         <div class="prow">

@@ -2774,7 +2774,18 @@ function staffLinkItemData(name) {
         name: g.name, phone: g.phone, photo: g.photo, qty: Calc.r2(g.totalQty), due: Calc.r2(g.totalDue),
         tag: g.totalDue > 0 ? 'due' : 'paid', entries: g.entries
     }));
-    return { name: name, en: (it && it.en) || '', unit: u, q: Calc.r2(q), qc: Calc.r2(qc), qb: Calc.r2(qb), tk: Calc.r2(tk), got: got, dueAmt: dueAmt, remaining: stockObj ? stockObj.remaining : -1, owed: owedList, rows: rowsList };
+    // সরবরাহকারীর নাম/দাম বসানো থাকলে তার হিসাবও (দাম-ভিত্তিক ভাগ, মোট পাওনা/দেওয়া) লিংকে পাঠানো হয়,
+    // যাতে সরবরাহকারী নিজেই লিংক থেকে দেখতে পারে কত বিক্রি হলো, কোন দামে, কত পাওনা
+    let sup = null;
+    if (it && (it.supName || Calc.num(it.supPrice) > 0)) {
+        const v = supInfo(it, null, appData.stock.entries);
+        sup = {
+            name: it.supName || '', price: v.price,
+            segs: v.segs, owed: v.owed, pend: v.pend, pendQty: v.pendQty, paid: v.paid, due: v.due,
+            pays: v.pays.slice().sort((a, b) => (b.dt || '') < (a.dt || '') ? -1 : 1).map(e => ({ dt: e.dt || '', amt: Calc.r2(e.amt) }))
+        };
+    }
+    return { name: name, en: (it && it.en) || '', unit: u, q: Calc.r2(q), qc: Calc.r2(qc), qb: Calc.r2(qb), tk: Calc.r2(tk), got: got, dueAmt: dueAmt, remaining: stockObj ? stockObj.remaining : -1, owed: owedList, rows: rowsList, sup: sup };
 }
 // পুরো তদারকি-লিংকের ডেটা: ওই স্টাফকে যে যে পণ্য দেখার অনুমতি দেওয়া আছে সবগুলোই (ট্যাব আকারে), ফোন নম্বর শুধু অনুমতি থাকলে
 function staffLinkData(emp) {
