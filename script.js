@@ -4572,11 +4572,11 @@ function supSegs(it) {
             if (!(k in dueOf)) dueOf[k] = Calc.totals(r.c).due;
             if (dueOf[k] > 0) cq = r.amt > 0 ? q * Math.max(0, r.amt - r.due) / r.amt : q;   // কাস্টমারের পুরো বাকি মিটে গেলে সবটাই আদায়
         }
-        const p = supPriceAt(it, r.dt);
+        const p = q > 0 ? Calc.r2(Calc.num(r.amt) / q) : supPriceAt(it, r.dt);
         if (!(p in seg)) { seg[p] = { q: 0, c: 0 }; order.push(p); }
         seg[p].q += q; seg[p].c += cq;
     });
-    return order.map(p => ({ price: p, qty: Calc.r2(seg[p].q), cq: Calc.r2(seg[p].c) }));
+    return order.map(p => ({ price: p, qty: Calc.r2(seg[p].q), cq: Calc.r2(seg[p].c) })).sort((a, b) => b.qty - a.qty);
 }
 function supInfo(it, s, entries) {
     const price = Calc.num(it.supPrice);
