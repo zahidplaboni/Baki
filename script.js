@@ -94,12 +94,16 @@ I18N_RULES.push(
     [/^⚠️ (\S+) টাকা কম আছে — .*$/, '⚠️ $1 Tk short — check for an expense or a wrong entry'],
     [/^(.+)কে দিয়েছেন$/, 'Paid to $1'],
     [/^(.+)কে আর দিতে হবে$/, 'Still to pay $1'],
-    [/^(💵 )?\*জমা নেওয়া হয়েছে\*$/, '$1*Payment received*'],
+    [/^(💵 )?\*(?:টাকা )?জমা নেওয়া হয়েছে\*$/, '$1*Payment received*'],
     [/^🏷️ \*ছাড় দেওয়া হয়েছে\*$/, '🏷️ *Discount given*'],
+    [/^আজ আপনি (\S+) টাকা জমা দিয়েছেন এবং (\S+) টাকা ছাড় পেয়েছেন।$/, 'Today you paid $1 Tk and received a $2 Tk discount.'],
+    [/^আজ আপনাকে (\S+) টাকা ছাড় দেওয়া হয়েছে।$/, 'Today you were given a $1 Tk discount.'],
+    [/^আজ আপনি (\S+) টাকা জমা দিয়েছেন।$/, 'Today you paid $1 Tk.'],
     [/^💵 \*নগদে নেওয়া হয়েছে \(বাকি নয়\)\*$/, '💵 *Taken in cash (not on credit)*'],
     [/^\*বাকিতে দেওয়া হয়েছে\*$/, '*Given on credit*'],
     [/^টাকা — (\S+)$/, 'Amount — $1 Tk'],
-    [/^আগের বাকি ছিল — (\S+)$/, 'Previous due was — $1 Tk'],
+    [/^আগের বাকি ছিল — (\S+)(?:\s*টাকা)?$/, 'Previous due was — $1 Tk'],
+    [/^আপনার আগের বাকি ছিল (\S+) টাকা।$/, 'Your previous due was $1 Tk.'],
     [/^ছাড় — (\S+)$/, 'Discount — $1 Tk'],
     [/^তারিখ — (.+)$/, 'Date — $1'],
     [/^🔹 আপনার মোট বাকি এখন: \*(\S+) টাকা\*$/, '🔹 Your total due now: *$1 Tk*'],
@@ -2862,6 +2866,14 @@ function buildWaMessage0(cus, totals) {
     return msg;
 }
 
+// কাস্টমার সবশেষ যে আইটেম নিয়েছিল (এন্ট্রি ফর্মে ডিফল্ট সিলেক্ট করার জন্য) — পেমেন্ট বাদে, cus.tx-এর মধ্যে 'at' টাইমস্ট্যাম্প দেখে সবচেয়ে নতুনটা
+function lastItemFor(cus) {
+    const tx = (cus && cus.tx) || [];
+    if (!tx.length) return null;
+    let best = tx[0];
+    for (let i = 1; i < tx.length; i++) { if (String(tx[i].at || '') >= String(best.at || '')) best = tx[i]; }
+    return best.tp || null;
+}
 function customerCardHtml(cus, idx, closeBtnHtml) {
     closeBtnHtml = closeBtnHtml || '';
     const totals = getCustomerTotals(cus);
@@ -2899,7 +2911,8 @@ function customerCardHtml(cus, idx, closeBtnHtml) {
         </tr>`;
     });
 
-    const optionsHtml = appData.itemList.map(it => `<option value="${escapeHtml(it.name)}">${escapeHtml(it.name)}</option>`).join('');
+    const lastTp = lastItemFor(cus);
+    const optionsHtml = appData.itemList.map(it => `<option value="${escapeHtml(it.name)}"${it.name === lastTp ? ' selected' : ''}>${escapeHtml(it.name)}</option>`).join('');
 
     const photoInner = cus.photo
         ? `<img src="${cus.photo}" onclick="viewPhoto(${idx})">`
