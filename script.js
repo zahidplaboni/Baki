@@ -3091,6 +3091,7 @@ function show(dataToRender) {
     if (!container) return;
     updateCount(dataToRender.length);
     updateTopStats();
+    updateTodayTicker();
     updateLowBadge();
     updateRemindBar();
 
@@ -3871,6 +3872,21 @@ function updateTopStats() {
     let t = 0;
     appData.customers.forEach(c => t += Math.max(0, getCustomerTotals(c).due));
     if (topDue) topDue.innerText = '৳ ' + Calc.r2(t);
+}
+// আজকে কোনো লেনদেন (টাকা জমা/বাকি দেওয়া) না হলে উপরে একটা স্ক্রলিং রিমাইন্ডার দেখায়, যাতে ভুলে কোনো এন্ট্রি বাদ না পড়ে
+function updateTodayTicker() {
+    const bar = document.getElementById('homeTicker'); if (!bar) return;
+    if (isViewer()) { bar.style.display = 'none'; return; }
+    const today = todayLocal();
+    const hasToday = (appData.customers || []).some(c =>
+        (c.tx || []).some(t => t.dt === today) || (c.payment || []).some(p => p.dt === today)
+    );
+    if (hasToday) { bar.style.display = 'none'; return; }
+    bar.style.display = 'block';
+    const txt = document.getElementById('homeTickerText');
+    if (txt) txt.textContent = LANG === 'en'
+        ? '⚠️  No transaction added today — did you forget to enter a payment received or something given on credit?  ⚠️'
+        : '⚠️  আজকে এখনো কোনো লেনদেন যোগ করা হয়নি — টাকা জমা নেওয়া বা বাকি দেওয়া কোনো এন্ট্রি করতে ভুলে যাননি তো?  ⚠️';
 }
 function updateCount(showing) {
     const b = document.getElementById('countBadge');
