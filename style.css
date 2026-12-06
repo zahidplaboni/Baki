@@ -338,19 +338,19 @@ body { background: #f1f5f9; color: #0f172a; overflow-x: hidden; }
 .ticker-bar {
     overflow: hidden;
     white-space: nowrap;
-    margin-bottom: 6px;
-    line-height: 1.3;
+    margin: 0;
+    padding: 8px 14px 0;
+    line-height: 1.25;
 }
 .ticker-bar .tk-track {
     display: inline-block;
     padding-left: 100%;
     font-weight: 800;
     font-size: 12.5px;
-    color: #92400e;
-    animation: tickerMove 13s linear infinite;
+    color: #dc2626;
+    animation: tickerMove 13s linear infinite !important;
 }
 @keyframes tickerMove { from { transform: translateX(0); } to { transform: translateX(-100%); } }
-@media (prefers-reduced-motion: reduce) { .ticker-bar .tk-track { animation: none; padding-left: 12px; } }
 .date-strip {
     position: relative;
     display: flex; align-items: center; justify-content: center; gap: 12px;
