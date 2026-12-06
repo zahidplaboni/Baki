@@ -339,8 +339,8 @@ body { background: #f1f5f9; color: #0f172a; overflow-x: hidden; }
     overflow: hidden;
     white-space: nowrap;
     margin: 0;
-    padding: 8px 14px 0;
-    line-height: 1.25;
+    padding: 2px 14px 0;
+    line-height: 1.1;
 }
 .ticker-bar .tk-track {
     display: inline-block;
@@ -348,7 +348,7 @@ body { background: #f1f5f9; color: #0f172a; overflow-x: hidden; }
     font-weight: 800;
     font-size: 12.5px;
     color: #dc2626;
-    animation: tickerMove 13s linear infinite !important;
+    animation: tickerMove 22s linear infinite !important;
 }
 @keyframes tickerMove { from { transform: translateX(0); } to { transform: translateX(-100%); } }
 .date-strip {
