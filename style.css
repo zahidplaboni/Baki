@@ -338,7 +338,7 @@ body { background: #f1f5f9; color: #0f172a; overflow-x: hidden; }
 .ticker-bar {
     overflow: hidden;
     white-space: nowrap;
-    margin: 0;
+    margin: 0 0 -11px;
     padding: 2px 14px 0;
     line-height: 1.1;
 }
