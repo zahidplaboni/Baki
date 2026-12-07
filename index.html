@@ -204,7 +204,10 @@
             <div class="app-logo"><div class="book-icon"><div class="book-cover"></div><div class="book-spine"></div><div class="book-page-l"></div><div class="book-page-r"></div><div class="book-flip"></div></div></div>
             <div class="app-title-block">
                 <span class="app-title" id="appTitleMain">বাকি খাতা</span>
-                <span class="app-shop" id="appShopName">দোকানের নাম</span>
+                <span class="app-shop-row" onclick="requestEditShopName()">
+                    <span class="app-shop" id="appShopName">দোকানের নাম</span>
+                    <span class="app-shop-edit">✏️</span>
+                </span>
             </div>
         </div>
         <div class="app-bar-right">
@@ -264,15 +267,6 @@
                         <span class="stat-label">সর্বমোট বাকি</span>
                     </div>
                 </div>
-            </div>
-
-            <div class="shop-bar" onclick="requestEditShopName()">
-                <div class="shop-bar-icon">🏪</div>
-                <div class="shop-bar-text">
-                    <span class="sb-name" id="shopNameText">দোকানের নাম</span>
-                    <span class="sb-hint">ট্যাপ করে দোকানের তথ্য পরিবর্তন করুন 🔒</span>
-                </div>
-                <div class="shop-bar-arrow">›</div>
             </div>
 
             <div id="noticeBox" style="display:none"></div>

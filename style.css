@@ -218,7 +218,9 @@ body { background: #f1f5f9; color: #0f172a; overflow-x: hidden; }
 @media (prefers-reduced-motion: reduce) { .book-flip { animation: none; } }
 .app-title-block { display: flex; flex-direction: column; min-width: 0; }
 .app-title { font-size: 17px; font-weight: 800; line-height: 1.1; }
-.app-shop { font-size: 11px; color: #c7d2fe; font-weight: 600; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.app-shop-row { display: flex; align-items: center; gap: 4px; min-width: 0; margin-top: 2px; cursor: pointer; }
+.app-shop { font-size: 11px; color: #c7d2fe; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.app-shop-edit { font-size: 9px; opacity: .8; flex-shrink: 0; }
 .app-bar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; position: relative; }
 
 .user-btn {
