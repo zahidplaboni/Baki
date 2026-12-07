@@ -5286,11 +5286,24 @@ const shopEmail = id => id.toLowerCase() + '@baki-khata.app';
 
 // ---- Firestore (REST) ----
 function fsBase() { return 'https://firestore.googleapis.com/v1/projects/' + FB.projectId + '/databases/(default)/documents'; }
-async function fsPost(url, body) {
+async function fsPostOnce(url, body) {
     const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + await getToken() }, body: JSON.stringify(body) });
     const j = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error((j.error && (j.error.status || j.error.message)) || ('HTTP ' + r.status));
     return j;
+}
+async function fsPost(url, body) {
+    try { return await fsPostOnce(url, body); }
+    catch (e) {
+        // টোকেন মেয়াদ গণনা ঠিক থাকলেও সার্ভারে বাতিল/অগ্রহণযোগ্য হতে পারে (HTTP 401) —
+        // এমন হলে ক্যাশড টোকেন ফেলে দিয়ে জোর করে নতুন টোকেন নিয়ে একবার আবার চেষ্টা করা হয়,
+        // যাতে শুধু রিফ্রেশ বাটনে চাপ দিলেই (দোকানের কোড আবার না দিয়েও) সিঙ্ক ঠিক হয়ে যায়।
+        if (/^HTTP 401$/.test(String((e && e.message) || ''))) {
+            CS.idToken = ''; CS.exp = 0;
+            return await fsPostOnce(url, body);
+        }
+        throw e;
+    }
 }
 
 // ---- কোন ডেটা কোন ডকুমেন্টে ----
