@@ -5135,8 +5135,7 @@ function openOwnerNotes() {
     if (fpAvailable() && fpStatus() === 'ok' && fpValid(currentUser.id)) {
         fpPrompt('📝 আমার নোট', 'নোট খুলতে ফিঙ্গারপ্রিন্ট দিন', s => {
             if (s === 'ok') go();
-            else if (s === 'cancel') ON_ASKING = false;
-            else checkMyPassword(go);
+            else { ON_ASKING = false; checkMyPassword(go); }   // ফিঙ্গারপ্রিন্ট বাতিল/ব্যর্থ হলে পিন দিয়েও খোলা যাবে
         });
     } else checkMyPassword(go);
     setTimeout(() => { ON_ASKING = false; }, 60000);
