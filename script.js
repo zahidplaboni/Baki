@@ -4988,11 +4988,14 @@ function setupKeyboardFix() {
     const vv = window.visualViewport;
     const BOX_SEL = '.modal-overlay, .login-screen, .setup-screen';
     let raf = 0;
+    // visualViewport সাপোর্ট না থাকা WebView-এ (পুরনো Android System WebView) কিবোর্ড শনাক্ত করার জন্য
+    // কিবোর্ড বন্ধ থাকা অবস্থার innerHeight নিজে মনে রাখা হয়, তার সাথে তুলনা করেই কিবোর্ডের উচ্চতা বের করা হয়
+    let baseH = window.innerHeight;
 
     function metrics() {
-        const h = vv ? vv.height : window.innerHeight;
-        const top = vv ? vv.offsetTop : 0;
-        return { h: h, top: top, kb: Math.max(0, window.innerHeight - h - top) };
+        if (vv) return { h: vv.height, top: vv.offsetTop, kb: Math.max(0, window.innerHeight - vv.height - vv.offsetTop) };
+        const h = window.innerHeight;
+        return { h: h, top: 0, kb: Math.max(0, baseH - h) };
     }
     function isField(el) { return !!el && /^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName); }
 
@@ -5042,7 +5045,13 @@ function setupKeyboardFix() {
     function schedule() { if (!raf) raf = requestAnimationFrame(layout); }
 
     if (vv) { vv.addEventListener('resize', schedule); vv.addEventListener('scroll', schedule); }
-    window.addEventListener('resize', schedule);
+    window.addEventListener('resize', () => {
+        // ফোন ঘুরালে (orientation) বা কিবোর্ড ছাড়াই উচ্চতা বদলালে (vv না থাকা WebView-তে)
+        // বেসলাইন উচ্চতাটা নতুন করে ধরে নেওয়া হয়, যাতে পরে কিবোর্ড খুললে তার সাথে তুলনা করে ঠিকমতো বোঝা যায়
+        if (!vv && !isField(document.activeElement)) baseH = window.innerHeight;
+        schedule();
+    });
+    window.addEventListener('orientationchange', () => setTimeout(() => { if (!vv) baseH = window.innerHeight; schedule(); }, 300));
     new MutationObserver(schedule).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
 
     document.addEventListener('focusin', e => {
@@ -5053,7 +5062,10 @@ function setupKeyboardFix() {
             setTimeout(() => { if (document.activeElement === t) ensureVisible(t); }, ms);
         });
     });
-    document.addEventListener('focusout', () => setTimeout(schedule, 150));
+    document.addEventListener('focusout', () => setTimeout(() => {
+        if (!vv && !isField(document.activeElement)) baseH = window.innerHeight;
+        schedule();
+    }, 150));
 }
 
 // ================== 14. চালু করা (boot) ==================
