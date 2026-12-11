@@ -5007,14 +5007,17 @@ function setupKeyboardFix() {
     const vv = window.visualViewport;
     const BOX_SEL = '.modal-overlay, .login-screen, .setup-screen';
     let raf = 0;
-    // visualViewport সাপোর্ট না থাকা WebView-এ (পুরনো Android System WebView) কিবোর্ড শনাক্ত করার জন্য
-    // কিবোর্ড বন্ধ থাকা অবস্থার innerHeight নিজে মনে রাখা হয়, তার সাথে তুলনা করেই কিবোর্ডের উচ্চতা বের করা হয়
+    // অ্যাপের (APK) WebView কিবোর্ড খুললে পুরো উইন্ডোটাই ছোট করে ফেলে (window.innerHeight নিজেই কমে যায়),
+    // তাই visualViewport দিয়ে তুলনা করলে পার্থক্য প্রায় ০-ই আসে (দুটোই একসাথে ছোট হয়ে যায়) —
+    // এজন্য কিবোর্ড বন্ধ থাকা অবস্থার innerHeight আলাদাভাবে মনে রাখা হয়, আর দুই পদ্ধতির মধ্যে যেটা কিবোর্ড
+    // খোলা বেশি স্পষ্টভাবে বুঝতে পারে (বড় মান দেয়) সেটাই ব্যবহার করা হয় — ফলে ব্রাউজার ও অ্যাপ দুটোতেই কাজ করে
     let baseH = window.innerHeight;
 
     function metrics() {
-        if (vv) return { h: vv.height, top: vv.offsetTop, kb: Math.max(0, window.innerHeight - vv.height - vv.offsetTop) };
-        const h = window.innerHeight;
-        return { h: h, top: 0, kb: Math.max(0, baseH - h) };
+        const vvKb = vv ? Math.max(0, window.innerHeight - vv.height - vv.offsetTop) : 0;
+        const baseKb = Math.max(0, baseH - window.innerHeight);
+        if (vvKb > baseKb) return { h: vv.height, top: vv.offsetTop, kb: vvKb };
+        return { h: window.innerHeight, top: 0, kb: baseKb };
     }
     function isField(el) { return !!el && /^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName); }
 
@@ -5065,12 +5068,12 @@ function setupKeyboardFix() {
 
     if (vv) { vv.addEventListener('resize', schedule); vv.addEventListener('scroll', schedule); }
     window.addEventListener('resize', () => {
-        // ফোন ঘুরালে (orientation) বা কিবোর্ড ছাড়াই উচ্চতা বদলালে (vv না থাকা WebView-তে)
-        // বেসলাইন উচ্চতাটা নতুন করে ধরে নেওয়া হয়, যাতে পরে কিবোর্ড খুললে তার সাথে তুলনা করে ঠিকমতো বোঝা যায়
-        if (!vv && !isField(document.activeElement)) baseH = window.innerHeight;
+        // ফোন ঘুরালে (orientation) বা কিবোর্ড ছাড়াই উচ্চতা বদলালে বেসলাইন উচ্চতাটা নতুন করে ধরে নেওয়া হয়,
+        // যাতে পরে কিবোর্ড খুললে তার সাথে তুলনা করে ঠিকমতো বোঝা যায় (ইনপুটে ফোকাস থাকা অবস্থায় আপডেট করা হয় না)
+        if (!isField(document.activeElement)) baseH = window.innerHeight;
         schedule();
     });
-    window.addEventListener('orientationchange', () => setTimeout(() => { if (!vv) baseH = window.innerHeight; schedule(); }, 300));
+    window.addEventListener('orientationchange', () => setTimeout(() => { baseH = window.innerHeight; schedule(); }, 300));
     new MutationObserver(schedule).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
 
     document.addEventListener('focusin', e => {
@@ -5082,7 +5085,7 @@ function setupKeyboardFix() {
         });
     });
     document.addEventListener('focusout', () => setTimeout(() => {
-        if (!vv && !isField(document.activeElement)) baseH = window.innerHeight;
+        if (!isField(document.activeElement)) baseH = window.innerHeight;
         schedule();
     }, 150));
 }
