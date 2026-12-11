@@ -3874,6 +3874,16 @@ function updateTopStats() {
     if (topDue) topDue.innerText = '৳ ' + Calc.r2(t);
 }
 // আজকে কোনো লেনদেন (টাকা জমা/বাকি দেওয়া) না হলে উপরে একটা স্ক্রলিং রিমাইন্ডার দেখায়, যাতে ভুলে কোনো এন্ট্রি বাদ না পড়ে
+// সব কাস্টমারের সব লেনদেন/জমার মধ্যে সবচেয়ে সাম্প্রতিকটার সময় (ISO) বের করে
+function lastEntryAt() {
+    let last = '';
+    (appData.customers || []).forEach(c => {
+        (c.tx || []).forEach(t => { if (t.at && t.at > last) last = t.at; });
+        (c.payment || []).forEach(p => { if (p.at && p.at > last) last = p.at; });
+    });
+    return last;
+}
+const TICKER_IDLE_MS = 2 * 60 * 60 * 1000; // শেষ এন্ট্রির পর এতক্ষণ কিছু না হলে আবার মনে করিয়ে দেবে
 function updateTodayTicker() {
     const bar = document.getElementById('homeTicker'); if (!bar) return;
     if (isViewer()) { bar.style.display = 'none'; return; }
@@ -3881,12 +3891,21 @@ function updateTodayTicker() {
     const hasToday = (appData.customers || []).some(c =>
         (c.tx || []).some(t => t.dt === today) || (c.payment || []).some(p => p.dt === today)
     );
-    if (hasToday) { bar.style.display = 'none'; return; }
-    bar.style.display = 'block';
     const txt = document.getElementById('homeTickerText');
+    if (!hasToday) {
+        bar.style.display = 'block';
+        if (txt) txt.textContent = LANG === 'en'
+            ? '⚠️  No transaction added today — did you forget to enter a payment received or something given on credit?  ⚠️'
+            : '⚠️  আজকে এখনো কোনো লেনদেন যোগ করা হয়নি — টাকা জমা নেওয়া বা বাকি দেওয়া কোনো এন্ট্রি করতে ভুলে যাননি তো?  ⚠️';
+        return;
+    }
+    const last = lastEntryAt();
+    const idleMs = last ? (Date.now() - new Date(last).getTime()) : 0;
+    if (!last || idleMs < TICKER_IDLE_MS) { bar.style.display = 'none'; return; }
+    bar.style.display = 'block';
     if (txt) txt.textContent = LANG === 'en'
-        ? '⚠️  No transaction added today — did you forget to enter a payment received or something given on credit?  ⚠️'
-        : '⚠️  আজকে এখনো কোনো লেনদেন যোগ করা হয়নি — টাকা জমা নেওয়া বা বাকি দেওয়া কোনো এন্ট্রি করতে ভুলে যাননি তো?  ⚠️';
+        ? '⚠️  No new transaction added in the last 2 hours — did you forget to enter a payment received or something given on credit?  ⚠️'
+        : '⚠️  গত ২ ঘণ্টায় কোনো নতুন লেনদেন যোগ করা হয়নি — কেউ টাকা জমা দিলে বা বাকি নিলে এন্ট্রি করতে ভুলে যাননি তো?  ⚠️';
 }
 function updateCount(showing) {
     const b = document.getElementById('countBadge');
@@ -5809,6 +5828,8 @@ function boot() {
     document.addEventListener('click', onDocumentClick);
     setupKeyboardFix();
     cloudInit();
+    // শুধু নতুন এন্ট্রি/পেমেন্ট হলেই না, সময় পার হয়ে গেলেও (২ ঘণ্টা নিষ্ক্রিয়) যাতে রিমাইন্ডারটা নিজে থেকে আবার দেখা যায়
+    setInterval(function() { try { updateTodayTicker(); } catch (e) {} }, 60 * 1000);
 }
 boot();
 
