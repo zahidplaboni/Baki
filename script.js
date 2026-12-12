@@ -3903,9 +3903,10 @@ function updateTodayTicker() {
     const idleMs = last ? (Date.now() - new Date(last).getTime()) : 0;
     if (!last || idleMs < TICKER_IDLE_MS) { bar.style.display = 'none'; return; }
     bar.style.display = 'block';
+    const hrs = Math.max(1, Math.floor(idleMs / (60 * 60 * 1000))); // আসল কত ঘণ্টা ধরে কিছু হয়নি সেটাই দেখাবে, সবসময় ২ না
     if (txt) txt.textContent = LANG === 'en'
-        ? '⚠️  No new transaction added in the last 2 hours — did you forget to enter a payment received or something given on credit?  ⚠️'
-        : '⚠️  গত ২ ঘণ্টায় কোনো নতুন লেনদেন যোগ করা হয়নি — কেউ টাকা জমা দিলে বা বাকি নিলে এন্ট্রি করতে ভুলে যাননি তো?  ⚠️';
+        ? `⚠️  No new transaction added in the last ${hrs} hour${hrs > 1 ? 's' : ''} — did you forget to enter a payment received or something given on credit?  ⚠️`
+        : `⚠️  গত ${hrs} ঘণ্টায় কোনো নতুন লেনদেন যোগ করা হয়নি — কেউ টাকা জমা দিলে বা বাকি নিলে এন্ট্রি করতে ভুলে যাননি তো?  ⚠️`;
 }
 function updateCount(showing) {
     const b = document.getElementById('countBadge');
