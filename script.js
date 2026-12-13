@@ -2963,11 +2963,13 @@ function customerCardHtml(cus, idx, closeBtnHtml) {
     const addedValid = cus.createdAt && !isNaN(new Date(cus.createdAt));
     const addedByHtml = (owner && cus.createdBy)
         ? `<div class="cc-added">➕ যোগ করেছেন: <b>${escapeHtml(cus.createdBy)}</b>${cus.createdByRole === 'employee' ? ' (স্টাফ)' : ''}${addedValid ? ' · ' + formatDateBn(cus.createdAt) : ''}</div>` : '';
-    const deleteBtnHtml = owner ? `
+    const moreItems = (empCan('edit') ? `<div class="cc-more-item" onclick="editP(${idx})"><span>✏️</span> পরিবর্তন (নাম/নম্বর)</div>` : '')
+        + (owner ? `<div class="cc-more-item danger" onclick="delC(${idx})"><span>🗑️</span> ডিলিট</div>` : '');
+    const deleteBtnHtml = moreItems ? `
         <div class="cc-more-wrap">
             <button class="cc-more-btn" onclick="toggleMoreMenu(event, ${idx})" title="আরও">⋮</button>
             <div class="cc-more-menu" id="cc-more-${idx}">
-                <div class="cc-more-item danger" onclick="delC(${idx})"><span>🗑️</span> ডিলিট</div>
+                ${moreItems}
             </div>
         </div>` : '';
 
@@ -2981,7 +2983,7 @@ function customerCardHtml(cus, idx, closeBtnHtml) {
                 </div>
                 <div class="cc-info">
                     <h3 class="cc-name">${escapeHtml(cus.name)} ${isPaidFull ? '<span class="paid-badge">✅ পরিশোধিত</span>' : ''}</h3>
-                    <div class="cc-phone"><a class="call-btn" href="${telHref(cus.phone)}" title="কল করুন" aria-label="কল করুন">📞</a> ${escapeHtml(cus.phone)} ${empCan('edit') ? `<button onclick="editP(${idx})">পরিবর্তন</button>` : ''}${owner ? ` <button class="rc-btn" onclick="copyNumberGo('${escapeHtml(cus.phone).replace(/'/g, '')}')" title="শুধু নম্বর কপি করুন">📋 কপি</button> <button class="rc-btn" onclick="rechargeGo('${escapeHtml(cus.phone).replace(/'/g, '')}')">📲 রিচার্জ</button>` : ''}</div>
+                    <div class="cc-phone"><a class="call-btn" href="${telHref(cus.phone)}" title="কল করুন" aria-label="কল করুন">📞</a> ${escapeHtml(cus.phone)}${owner ? ` <button class="rc-btn" onclick="copyNumberGo('${escapeHtml(cus.phone).replace(/'/g, '')}')" title="শুধু নম্বর কপি করুন">📋 কপি</button> <button class="rc-btn" onclick="rechargeGo('${escapeHtml(cus.phone).replace(/'/g, '')}')">📲 রিচার্জ</button>` : ''}</div>
                 </div>
                 ${closeBtnHtml}${deleteBtnHtml}
             </div>
