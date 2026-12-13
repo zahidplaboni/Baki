@@ -2981,7 +2981,7 @@ function customerCardHtml(cus, idx, closeBtnHtml) {
                 </div>
                 <div class="cc-info">
                     <h3 class="cc-name">${escapeHtml(cus.name)} ${isPaidFull ? '<span class="paid-badge">✅ পরিশোধিত</span>' : ''}</h3>
-                    <div class="cc-phone"><a class="call-btn" href="${telHref(cus.phone)}" title="কল করুন" aria-label="কল করুন">📞</a> ${escapeHtml(cus.phone)} ${empCan('edit') ? `<button onclick="editP(${idx})">পরিবর্তন</button>` : ''}${owner ? ` <button class="rc-btn" onclick="rechargeGo('${escapeHtml(cus.phone).replace(/'/g, '')}')">📲 রিচার্জ</button>` : ''}</div>
+                    <div class="cc-phone"><a class="call-btn" href="${telHref(cus.phone)}" title="কল করুন" aria-label="কল করুন">📞</a> ${escapeHtml(cus.phone)} ${empCan('edit') ? `<button onclick="editP(${idx})">পরিবর্তন</button>` : ''}${owner ? ` <button class="rc-btn" onclick="copyNumberGo('${escapeHtml(cus.phone).replace(/'/g, '')}')" title="শুধু নম্বর কপি করুন">📋 কপি</button> <button class="rc-btn" onclick="rechargeGo('${escapeHtml(cus.phone).replace(/'/g, '')}')">📲 রিচার্জ</button>` : ''}</div>
                 </div>
                 ${closeBtnHtml}${deleteBtnHtml}
             </div>
@@ -5933,20 +5933,26 @@ function noteWithNumbers(note) {
     while ((m = re.exec(note)) !== null) {
         const digits = bnToEn(m[0]).replace(/[^0-9+]/g, '');
         out += escapeHtml(note.slice(last, m.index)) + escapeHtml(m[0]);
-        if (digits.replace(/\D/g, '').length >= 8) out += ` <button class="rc-btn" onclick="rechargeGo('${digits}')">📲 রিচার্জ</button>`;
+        if (digits.replace(/\D/g, '').length >= 8) out += ` <button class="rc-btn" onclick="copyNumberGo('${digits}')" title="শুধু নম্বর কপি করুন">📋 কপি</button> <button class="rc-btn" onclick="rechargeGo('${digits}')">📲 রিচার্জ</button>`;
         last = m.index + m[0].length;
     }
     return out + escapeHtml(note.slice(last));
 }
-function rechargeGo(num) {
+// শুধু নম্বর কপি করে — রিচার্জ বাটনের সাথে এটা জড়িত না, যাতে অন্য কোথাও (যেমন WhatsApp) থেকে
+// কপি করা নম্বর রিচার্জ বাটনে ভুল করে চাপ পড়ে ওভাররাইট হয়ে না যায়
+function copyNumberGo(num) {
     if (!isOwner()) return;
     const n = bnToEn(num).replace(/[^0-9+]/g, '');
     if (window.AndroidApp && AndroidApp.copyText) AndroidApp.copyText(n);
-    else if (navigator.clipboard) navigator.clipboard.writeText(n).catch(() => {});
+    else if (navigator.clipboard) navigator.clipboard.writeText(n).then(() => alert('📋 নম্বর কপি হয়েছে: ' + n)).catch(() => {});
+}
+function rechargeGo(num) {
+    if (!isOwner()) return;
+    const n = bnToEn(num).replace(/[^0-9+]/g, '');
     const app = appData.rechargeApp;
-    if (!window.AndroidApp || !AndroidApp.openApp) return alert('📋 নম্বর কপি হয়েছে: ' + n + '\n\n(অ্যাপ খোলার সুবিধা শুধু APK-তে চলে)');
-    if (!app || !app.pkg) return alert('📋 নম্বর কপি হয়েছে: ' + n + '\n\nরিচার্জের অ্যাপ এখনও বাছা নেই। সেটিংস → "রিচার্জ অ্যাপ" থেকে বাছুন।');
-    if (!AndroidApp.openApp(app.pkg)) alert('📋 নম্বর কপি হয়েছে: ' + n + '\n\n"' + app.name + '" অ্যাপটি ফোনে পাওয়া যায়নি। সেটিংসে আবার বাছুন।');
+    if (!window.AndroidApp || !AndroidApp.openApp) return alert('(অ্যাপ খোলার সুবিধা শুধু APK-তে চলে)\n\nনম্বরটা আগে "📋 কপি" বাটনে চেপে কপি করে নিন।');
+    if (!app || !app.pkg) return alert('রিচার্জের অ্যাপ এখনও বাছা নেই। সেটিংস → "রিচার্জ অ্যাপ" থেকে বাছুন।');
+    if (!AndroidApp.openApp(app.pkg)) return alert('"' + app.name + '" অ্যাপটি ফোনে পাওয়া যায়নি। সেটিংসে আবার বাছুন।');
 }
 let rcApps = [];
 function openRechargeApp() {
