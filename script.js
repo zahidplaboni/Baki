@@ -3096,6 +3096,7 @@ function show(dataToRender) {
     updateTodayTicker();
     updateLowBadge();
     updateRemindBar();
+    pushWidgetData();
 
     if (dataToRender.length === 0) {
         container.innerHTML = '<p style="text-align:center; color:#64748b; padding:20px; background:#fff; border-radius:14px;">কোনো কাস্টমার নেই</p>';
@@ -3884,6 +3885,38 @@ function lastEntryAt() {
         (c.payment || []).forEach(p => { if (p.at && p.at > last) last = p.at; });
     });
     return last;
+}
+// হোম স্ক্রিন উইজেট: মোট বাকি, স্টক, সর্বশেষ এন্ট্রি — নেটিভ অ্যান্ড্রয়েড উইজেটে পাঠানো হয় (শুধু APK-তে কাজ করে)
+function pushWidgetData() {
+    try {
+        if (!window.AndroidApp || !AndroidApp.updateWidget) return;
+        let totalDue = 0, dueCount = 0;
+        (appData.customers || []).forEach(c => {
+            const t = Calc.totals(c);
+            if (t.due > 0) { totalDue += t.due; dueCount++; }
+        });
+        totalDue = Calc.r2(totalDue);
+        const items = Calc.stockItems(appData);
+        let stockVal = '—', stockLabel = '';
+        if (items.length) {
+            const s = Calc.stockInfo(appData, items[0].name);
+            stockVal = String(Calc.num(s.remaining));
+            stockLabel = items[0].name + (items[0].unit ? ' (' + items[0].unit + ')' : '');
+        }
+        let lastName = '—', lastAmt = '', lastAt = '';
+        (appData.customers || []).forEach(c => {
+            (c.tx || []).forEach(t => { if (t.at && t.at > lastAt) { lastAt = t.at; lastName = c.name || '—'; lastAmt = Calc.num(t.amt) + ' ৳'; } });
+            (c.payment || []).forEach(p => { if (p.at && p.at > lastAt) { lastAt = p.at; lastName = c.name || '—'; lastAmt = Calc.num(p.amt) + ' ৳'; } });
+        });
+        AndroidApp.updateWidget(
+            '৳' + totalDue,
+            dueCount + ' জন কাস্টমার',
+            stockVal,
+            stockLabel,
+            lastName,
+            lastAmt
+        );
+    } catch (e) {}
 }
 const TICKER_IDLE_MS = 2 * 60 * 60 * 1000; // শেষ এন্ট্রির পর এতক্ষণ কিছু না হলে আবার মনে করিয়ে দেবে
 function updateTodayTicker() {
@@ -5835,7 +5868,7 @@ function boot() {
     setupKeyboardFix();
     cloudInit();
     // শুধু নতুন এন্ট্রি/পেমেন্ট হলেই না, সময় পার হয়ে গেলেও (২ ঘণ্টা নিষ্ক্রিয়) যাতে রিমাইন্ডারটা নিজে থেকে আবার দেখা যায়
-    setInterval(function() { try { updateTodayTicker(); } catch (e) {} }, 60 * 1000);
+    setInterval(function() { try { updateTodayTicker(); pushWidgetData(); } catch (e) {} }, 60 * 1000);
 }
 boot();
 
