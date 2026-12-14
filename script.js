@@ -3908,13 +3908,21 @@ function pushWidgetData() {
             (c.tx || []).forEach(t => { if (t.at && t.at > lastAt) { lastAt = t.at; lastName = c.name || '—'; lastAmt = Calc.num(t.amt) + ' ৳'; } });
             (c.payment || []).forEach(p => { if (p.at && p.at > lastAt) { lastAt = p.at; lastName = c.name || '—'; lastAmt = Calc.num(p.amt) + ' ৳'; } });
         });
+        const today = todayLocal();
+        let todayPaid = 0, todayDue = 0;
+        (appData.customers || []).forEach(c => {
+            (c.tx || []).forEach(t => { if (t.dt === today && !Calc.isCash(t)) todayDue += Calc.num(t.amt); });
+            (c.payment || []).forEach(p => { if (p.dt === today && !p.disc) todayPaid += Calc.num(p.amt); });
+        });
         AndroidApp.updateWidget(
             '৳' + totalDue,
             dueCount + ' জন কাস্টমার',
             stockVal,
             stockLabel,
             lastName,
-            lastAmt
+            lastAmt,
+            '৳' + Calc.r2(todayPaid),
+            '৳' + Calc.r2(todayDue)
         );
     } catch (e) {}
 }
