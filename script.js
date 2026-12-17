@@ -3914,6 +3914,27 @@ function pushWidgetData() {
             (c.tx || []).forEach(t => { if (t.dt === today && !Calc.isCash(t)) todayDue += Calc.num(t.amt); });
             (c.payment || []).forEach(p => { if (p.dt === today && !p.disc) todayPaid += Calc.num(p.amt); });
         });
+
+        // লাইসেন্সের মেয়াদ সতর্কতা — ৫ দিন বা তার কম বাকি থাকলেই দেখাবে (প্রোফাইল ব্যাজের মতো একই সীমা)
+        let licLabel = '', licVal = '';
+        try {
+            const st = licState();
+            if (st.locked && st.why === 'exp') { licLabel = 'লাইসেন্সের মেয়াদ শেষ হয়ে গেছে'; licVal = 'আজই'; }
+            else if (st.left !== null && st.left <= 5) { licLabel = 'লাইসেন্সের মেয়াদ শেষ হতে বাকি'; licVal = (st.left <= 0 ? '0' : st.left) + ' দিন'; }
+        } catch (e) {}
+
+        // স্টক কম/শেষ সতর্কতা — যেকোনো একটা আইটেম 'ok' না থাকলে প্রথমটা দেখাবে
+        let stockAlertLabel = '', stockAlertVal = '';
+        for (const it of items) {
+            const si = Calc.stockInfo(appData, it.name);
+            const lv = Calc.stockLevel(it, si);
+            if (lv !== 'ok') {
+                stockAlertLabel = (lv === 'out' ? 'স্টক শেষ হয়ে গেছে: ' : 'স্টক কমে গেছে: ') + it.name;
+                stockAlertVal = Calc.num(si.remaining) + (it.unit ? ' ' + it.unit : '');
+                break;
+            }
+        }
+
         AndroidApp.updateWidget(
             '৳' + totalDue,
             dueCount + ' জন কাস্টমার',
@@ -3922,7 +3943,11 @@ function pushWidgetData() {
             lastName,
             lastAmt,
             '৳' + Calc.r2(todayPaid),
-            '৳' + Calc.r2(todayDue)
+            '৳' + Calc.r2(todayDue),
+            licLabel,
+            licVal,
+            stockAlertLabel,
+            stockAlertVal
         );
     } catch (e) {}
 }
