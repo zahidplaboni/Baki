@@ -3919,8 +3919,8 @@ function pushWidgetData() {
         let licLabel = '', licVal = '';
         try {
             const st = licState();
-            if (st.locked && st.why === 'exp') { licLabel = 'লাইসেন্সের মেয়াদ শেষ হয়ে গেছে'; licVal = 'আজই'; }
-            else if (st.left !== null && st.left <= 5) { licLabel = 'লাইসেন্সের মেয়াদ শেষ হতে বাকি'; licVal = (st.left <= 0 ? '0' : st.left) + ' দিন'; }
+            if (st.locked && st.why === 'exp') { licLabel = 'লাইসেন্সের মেয়াদ শেষ হয়ে গেছে'; licVal = '০দি'; }
+            else if (st.left !== null && st.left <= 5) { licLabel = 'লাইসেন্সের মেয়াদ শেষ হতে বাকি'; licVal = (st.left <= 0 ? '0' : st.left) + 'দি'; }
         } catch (e) {}
 
         // স্টক কম/শেষ সতর্কতা — যেকোনো একটা আইটেম 'ok' না থাকলে প্রথমটা দেখাবে
@@ -3930,7 +3930,7 @@ function pushWidgetData() {
             const lv = Calc.stockLevel(it, si);
             if (lv !== 'ok') {
                 stockAlertLabel = (lv === 'out' ? 'স্টক শেষ হয়ে গেছে: ' : 'স্টক কমে গেছে: ') + it.name;
-                stockAlertVal = Calc.num(si.remaining) + (it.unit ? ' ' + it.unit : '');
+                stockAlertVal = String(Calc.num(si.remaining));
                 break;
             }
         }
