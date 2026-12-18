@@ -3964,7 +3964,7 @@ function updateTodayTicker() {
         bar.style.display = 'block';
         if (txt) txt.textContent = LANG === 'en'
             ? '⚠️  No transaction added today — did you forget to enter a payment received or something given on credit?  ⚠️'
-            : '⚠️  আজকে এখনো কোনো লেনদেন যোগ করা হয়নি — টাকা জমা নেওয়া বা বাকি দেওয়া কোনো এন্ট্রি করতে ভুলে যাননি তো?  ⚠️';
+            : '⚠️  আজকে এখনো কোনো লেনদেন যোগ করা হয়নি — টাকা জমা নেওয়া অথবা বাকি দেওয়া কোনো এন্ট্রি করতে ভুলে যাননি তো?  ⚠️';
         return;
     }
     const last = lastEntryAt();
@@ -3974,7 +3974,7 @@ function updateTodayTicker() {
     const hrs = Math.max(1, Math.floor(idleMs / (60 * 60 * 1000))); // আসল কত ঘণ্টা ধরে কিছু হয়নি সেটাই দেখাবে, সবসময় ২ না
     if (txt) txt.textContent = LANG === 'en'
         ? `⚠️  No new transaction added in the last ${hrs} hour${hrs > 1 ? 's' : ''} — did you forget to enter a payment received or something given on credit?  ⚠️`
-        : `⚠️  গত ${hrs} ঘণ্টায় কোনো নতুন লেনদেন যোগ করা হয়নি — কেউ টাকা জমা দিলে বা বাকি নিলে এন্ট্রি করতে ভুলে যাননি তো?  ⚠️`;
+        : `⚠️  গত ${hrs} ঘণ্টায় কোনো নতুন লেনদেন যোগ করা হয়নি — কেউ টাকা জমা দিলে অথবা বাকি নিলে এন্ট্রি করতে ভুলে যাননি তো?  ⚠️`;
 }
 function updateCount(showing) {
     const b = document.getElementById('countBadge');
@@ -4728,12 +4728,26 @@ function supCardHtml(it, s, entries) {
         `<div class="sup-warn"><span>⚠️ দাম বসানো নেই — ${nm}কে কত দিতে হবে অ্যাপ বের করতে পারছে না</span><button onclick="openItemEdit(${appData.itemList.findIndex(x => x.name === it.name)}, true)">✏️ দাম বসান</button></div>` +
         `<div class="sup-row"><span>${nm}কে দিয়েছেন</span><b style="color:#16a34a">${v.paid} ৳</b></div>` +
         pays + rep + `<button class="sup-btn" onclick="openSupPay('${escapeHtml(it.name).replace(/'/g, "\\'")}')">💸 ${nm}কে টাকা দিলাম</button></div>`;
+    const detailRows = (v.segs.length > 1 ? v.segs.map(x => `<div class="sup-row"><span>আদায় হয়েছে ${x.cq} ${u} × ${x.price}</span><b>${Calc.r2(x.cq * x.price)} ৳</b></div>`).join('') : `<div class="sup-row"><span>আদায় হয়েছে ${v.segs.length ? v.segs[0].cq : 0} ${u} × ${v.price}</span><b>${v.owed} ৳</b></div>`) +
+        (v.pendQty > 0 ? `<div class="sup-row sup-pend"><span>⏳ আদায় বাকি ${v.pendQty} ${u} — আদায় হলে</span><b>+${v.pend} ৳</b></div>` : '');
+    // একাধিক রেটে বিক্রি হলে কার্ড লম্বা হয়ে যায় বলে সংক্ষিপ্ত করে রাখা হয়, "বিস্তারিত" চাপলে পুরনো ব্রেকডাউন দেখা যাবে
+    const detId = 'supdet_' + q.replace(/[^a-zA-Z0-9]/g, '_');
+    const collectedBlock = v.segs.length > 1
+        ? `<div class="sup-sum-row" onclick="toggleSupDetail('${detId}')"><span>মোট আদায় হয়েছে: <b>${Calc.r2(v.segs.reduce((a, x) => a + x.cq, 0))} ${u} = ${v.owed} ৳</b></span><span class="sup-toggle" id="${detId}_arrow">বিস্তারিত ▾</span></div>` +
+          `<div class="sup-detail" id="${detId}" style="display:none">${detailRows}</div>`
+        : detailRows;
     return `<div class="sup-box"><div class="sup-head">🤝 ${nm} <small>(প্রতি ${u} ${v.price} ৳)</small></div>` +
-        (v.segs.length > 1 ? v.segs.map(x => `<div class="sup-row"><span>আদায় হয়েছে ${x.cq} ${u} × ${x.price}</span><b>${Calc.r2(x.cq * x.price)} ৳</b></div>`).join('') : `<div class="sup-row"><span>আদায় হয়েছে ${v.segs.length ? v.segs[0].cq : 0} ${u} × ${v.price}</span><b>${v.owed} ৳</b></div>`) +
-        (v.pendQty > 0 ? `<div class="sup-row sup-pend"><span>⏳ আদায় বাকি ${v.pendQty} ${u} — আদায় হলে</span><b>+${v.pend} ৳</b></div>` : '') +
+        collectedBlock +
         `<div class="sup-row"><span>${nm}কে দিয়েছেন</span><b style="color:#16a34a">${v.paid} ৳</b></div>` +
         `<div class="sup-row sup-due"><span>${v.due >= 0 ? nm + 'কে আর দিতে হবে' : nm + ' বেশি পেয়েছেন'}</span><b>${Math.abs(v.due)} ৳</b></div>` +
         pays + rep + `<button class="sup-btn" onclick="openSupPay('${escapeHtml(it.name).replace(/'/g, "\\'")}')">💸 ${nm}কে টাকা দিলাম</button></div>`;
+}
+function toggleSupDetail(id) {
+    const el = document.getElementById(id), arrow = document.getElementById(id + '_arrow');
+    if (!el) return;
+    const show = el.style.display === 'none';
+    el.style.display = show ? 'block' : 'none';
+    if (arrow) arrow.textContent = show ? 'বিস্তারিত ▴' : 'বিস্তারিত ▾';
 }
 // ---- সরবরাহকারীকে পাঠানোর হিসাব: কত মাল দিয়েছে/বিক্রি/আছে, কতজন নগদ-বাকি, কত দিতে হবে ----
 function supBlock(it) {

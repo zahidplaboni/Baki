@@ -1274,6 +1274,11 @@ body.kb-open .setup-body { padding-bottom: 45vh; }
 .sup-pay{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:#64748b;background:#f8fafc;border-radius:8px;padding:4px 8px;margin-top:4px}
 .sup-pay button{background:none;border:0;color:#ef4444;font-size:13px;cursor:pointer}
 .sup-btn{width:100%;margin-top:8px;background:#4f46e5;color:#fff;border:0;border-radius:12px;padding:10px;font-size:14px;font-weight:800;font-family:inherit;cursor:pointer}
+.sup-sum-row{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#f0f7f4;border-radius:10px;padding:8px 10px;margin:4px 0 2px;cursor:pointer}
+.sup-sum-row span:first-child{font-size:12.5px;color:#334155}
+.sup-sum-row span:first-child b{color:#0e7c66}
+.sup-toggle{font-size:11.5px;font-weight:800;color:#2563eb;white-space:nowrap}
+.sup-detail{margin-bottom:2px}
 .sup-btn.sup-rep{background:#ecfdf5;color:#047857;border:2px solid #6ee7b7}
 .sup-top{margin:0 0 12px}
 .pk{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1.5px solid #e2e8f0;border-radius:12px;margin-bottom:8px;font-size:14px;font-weight:700;color:#1e293b;background:#fff;flex-wrap:wrap}
