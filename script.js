@@ -56,7 +56,9 @@ const I18N_SUBS = [
     [/(^|\s)(কার্টুন|কেস|পিস|প্যাকেট)(?= — )/g, (m, a, u) => a + I18N_UNITS[u]],
     [/ — শেষ!/g, ' — out of stock!'],
     [/ — কম আছে/g, ' — running low'],
-    [/ সংখ্যা$/g, ' qty']
+    [/ সংখ্যা$/g, ' qty'],
+    [/মোট আদায় হয়েছে/g, 'Total collected'],
+    [/বিস্তারিত/g, 'Details']
 ];
 
 I18N_RULES.push(
@@ -4722,8 +4724,15 @@ function supCardHtml(it, s, entries) {
     if (!(Calc.num(it.supPrice) > 0) && !it.supName) return '';
     const v = supInfo(it, s, entries), nm = escapeHtml(it.supName || 'সরবরাহকারী'), u = escapeHtml(it.unit || '');
     const noPrice = !(v.price > 0);
-    const pays = v.pays.slice().sort((a, b) => (b.dt || '') < (a.dt || '') ? -1 : 1).map(e =>
-        `<div class="sup-pay"><span>${escapeHtml(e.dt || '')} · 👤 ${escapeHtml(e.byName || '—')}</span><b>${Calc.r2(e.amt)} ৳</b><button onclick="delStockEntry('${escapeHtml(e.id)}')">✖</button></div>`).join('');
+    const payRow = e => `<div class="sup-pay"><span>${escapeHtml(e.dt || '')} · 👤 ${escapeHtml(e.byName || '—')}</span><b>${Calc.r2(e.amt)} ৳</b><button onclick="delStockEntry('${escapeHtml(e.id)}')">✖</button></div>`;
+    const paysSorted = v.pays.slice().sort((a, b) => (b.dt || '') < (a.dt || '') ? -1 : 1);
+    const latestPay = paysSorted[0], restPays = paysSorted.slice(1);
+    // পেমেন্ট দিতেই থাকলে লিস্ট বড় হয়ে যায় বলে শুধু সর্বশেষটা দেখানো হয়, বাকিগুলো "বিস্তারিত"-এর ভিতরে
+    const payDetId = 'paydet_' + q.replace(/[^a-zA-Z0-9]/g, '_');
+    const pays = (latestPay ? payRow(latestPay) : '') + (restPays.length > 0
+        ? `<div class="sup-sum-row" onclick="toggleSupDetail('${payDetId}')"><span>আরও ${restPays.length} বার পেমেন্ট দেওয়া হয়েছে</span><span class="sup-toggle" id="${payDetId}_arrow">বিস্তারিত ▾</span></div>` +
+          `<div class="sup-detail" id="${payDetId}" style="display:none">${restPays.map(payRow).join('')}</div>`
+        : '');
     if (noPrice) return `<div class="sup-box"><div class="sup-head">🤝 ${nm}</div>` +
         `<div class="sup-warn"><span>⚠️ দাম বসানো নেই — ${nm}কে কত দিতে হবে অ্যাপ বের করতে পারছে না</span><button onclick="openItemEdit(${appData.itemList.findIndex(x => x.name === it.name)}, true)">✏️ দাম বসান</button></div>` +
         `<div class="sup-row"><span>${nm}কে দিয়েছেন</span><b style="color:#16a34a">${v.paid} ৳</b></div>` +

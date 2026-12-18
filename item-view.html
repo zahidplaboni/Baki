@@ -209,7 +209,14 @@
   function supBoxHtml(it) {
     const s = it.sup; if (!s) return '';
     const nm = esc(s.name || t('সরবরাহকারী', 'Supplier')), u = unitTxt(it.unit);
-    const pays = (s.pays || []).map(e => `<div class="sup-pay"><span>${esc(e.dt || '')}</span><b>${r2(e.amt)} ৳</b></div>`).join('');
+    const payRow = e => `<div class="sup-pay"><span>${esc(e.dt || '')}</span><b>${r2(e.amt)} ৳</b></div>`;
+    const paysArr = s.pays || [];
+    const latestPay = paysArr[0], restPays = paysArr.slice(1);
+    const payDetId = 'paydet_' + esc(it.name || '').replace(/[^a-zA-Z0-9]/g, '_');
+    const pays = (latestPay ? payRow(latestPay) : '') + (restPays.length > 0
+      ? `<div class="sup-sum-row" onclick="toggleSupDetail('${payDetId}')"><span>${t('আরও ' + restPays.length + ' বার পেমেন্ট দেওয়া হয়েছে', restPays.length + ' more payments')}</span><span class="sup-toggle" id="${payDetId}_arrow">${t('বিস্তারিত ▾', 'Details ▾')}</span></div>` +
+        `<div class="sup-detail" id="${payDetId}" style="display:none">${restPays.map(payRow).join('')}</div>`
+      : '');
     if (!(s.price > 0)) {
       return `<div class="sup-box"><div class="sup-head">🤝 ${nm}</div>
         <div class="sup-row"><span>${nm} ${t('কে দেওয়া হয়েছে', 'paid so far')}</span><b style="color:#16a34a">${r2(s.paid)} ৳</b></div>${pays}</div>`;
