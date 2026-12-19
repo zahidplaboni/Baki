@@ -689,6 +689,27 @@
     </div>
 </div>
 
+<div class="modal-overlay" id="remindCusModal">
+    <div class="modal-card">
+        <div class="modal-header"><h4>🔔 রিমাইন্ডার — <span id="remindCusName">কাস্টমার</span></h4></div>
+        <div class="modal-body">
+            <p style="font-size:12px; color:#475569; margin:0 0 10px 0; text-align:left;">নির্দিষ্ট তারিখে এই কাস্টমারের কথা হোম স্ক্রিনের 🔔 তালিকায় মনে করিয়ে দেবে।</p>
+            <div style="display:flex; gap:8px; margin-bottom:10px;">
+                <input type="date" id="remindCusDate" style="flex:1; padding:9px 10px; border:1.5px solid #e2e8f0; border-radius:10px; font-size:13px; font-family:inherit;">
+            </div>
+            <input type="text" id="remindCusNote" placeholder="নোট (ঐচ্ছিক) — যেমন: চেক আসবে" style="width:100%; padding:9px 10px; border:1.5px solid #e2e8f0; border-radius:10px; font-size:13px; font-family:inherit; margin-bottom:10px;">
+            <button class="modal-btn confirm" style="width:100%; margin-bottom:14px;" onclick="addCusRemind()">➕ যোগ করুন</button>
+            <p style="font-size:11.5px; font-weight:800; color:#64748b; margin:0 0 6px;">চলতি রিমাইন্ডার</p>
+            <div id="remindCusList"></div>
+        </div>
+        <div class="modal-footer">
+            <div class="modal-actions">
+                <button class="modal-btn cancel" onclick="closeModal('remindCusModal')">বন্ধ করুন</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <div class="modal-overlay" id="editTxModal">
     <div class="modal-card">
         <div class="modal-header"><h4>✏️ হিসাব এডিট করুন</h4></div>

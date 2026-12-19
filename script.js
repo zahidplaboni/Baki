@@ -613,8 +613,24 @@ const Calc = {
             });
         });
         return out.sort((a, b) => b.days - a.days);
+    },
+    // কাস্টমারের নিজের নির্দিষ্ট তারিখের রিমাইন্ডার (c.dateRemind: [{id, date, note}]) — তারিখ হয়ে গেলে/পার হলে তালিকায় আসে
+    dateReminders(data, today) {
+        const out = [];
+        (data.customers || []).forEach((c, idx) => {
+            (c.dateRemind || []).forEach(r => {
+                if (!r || !r.date || r.date > today) return;
+                out.push({ idx, remindId: r.id, name: c.name, phone: c.phone, note: r.note || '', date: r.date });
+            });
+        });
+        return out.sort((a, b) => a.date < b.date ? -1 : 1);
     }
 };
+const MON_BN_SHORT = ['জানু', 'ফেব্রু', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্ট', 'অক্টো', 'নভে', 'ডিসে'];
+function shortDateLabel(dateStr) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(dateStr || ''); if (!m) return dateStr || '';
+    return +m[3] + ' ' + (LANG === 'en' ? WA_MON_EN[+m[2] - 1] : MON_BN_SHORT[+m[2] - 1]);
+}
 
 // ---------- পাসওয়ার্ড হ্যাশ (সাধারণ লেখা আর সেভ হয় না) ----------
 // SHA-256 (ফাইল থেকে খোলা অ্যাপেও চলে বলে নিজস্ব সংস্করণ) + এলোমেলো salt + বহুবার ঘোরানো
@@ -2962,6 +2978,8 @@ function customerCardHtml(cus, idx, closeBtnHtml) {
             : emptyTable);
 
     const noteBtnHtml = owner ? `<button class="cc-action-btn note ${hasNote ? 'has-note' : ''}" onclick="openNoteModal(${idx})">📝 নোট ${hasNote ? `<span class="note-badge">আছে</span>` : ''}</button>` : '';
+    const nextRemind = (cus.dateRemind || []).slice().sort((a, b) => a.date < b.date ? -1 : 1)[0];
+    const remindBtnHtml = owner ? `<button class="cc-action-btn remind ${nextRemind ? 'has-remind' : ''}" onclick="openRemindCusModal(${idx})">🔔 রিমাইন্ডার ${nextRemind ? `<span class="note-badge">${escapeHtml(shortDateLabel(nextRemind.date))}</span>` : ''}</button>` : '';
     const addedValid = cus.createdAt && !isNaN(new Date(cus.createdAt));
     const addedByHtml = (owner && cus.createdBy)
         ? `<div class="cc-added">➕ যোগ করেছেন: <b>${escapeHtml(cus.createdBy)}</b>${cus.createdByRole === 'employee' ? ' (স্টাফ)' : ''}${addedValid ? ' · ' + formatDateBn(cus.createdAt) : ''}</div>` : '';
@@ -2993,6 +3011,7 @@ function customerCardHtml(cus, idx, closeBtnHtml) {
             <div class="${owner ? 'cc-action-row' : 'cc-action-row single'}">
                 <button class="cc-action-btn print" onclick="pdfCustomer(${idx})">📄 PDF</button>
                 ${noteBtnHtml}
+                ${remindBtnHtml}
             </div>
 
             <button class="cc-pay-btn" onclick="openPaymentModal(${idx})">💰 টাকা জমা নিন</button>
@@ -4583,13 +4602,15 @@ function createPdfReport() {
 // আইটেমে "কত দিন পর মনে করাবে" দিলে, কাস্টমারের শেষ কেনার পর সেই দিন পার হলে হোমে সতর্কবার ও তালিকা আসে
 function updateRemindBar() {
     const list = Calc.dueReminders(appData, todayLocal());
+    const list2 = Calc.dateReminders(appData, todayLocal());
+    const total = list.length + list2.length;
     const bar = document.getElementById('remindBar');
     if (bar) {
-        bar.style.display = list.length ? 'flex' : 'none';
-        document.getElementById('remindCount').textContent = list.length + ' জনের';
+        bar.style.display = total ? 'flex' : 'none';
+        document.getElementById('remindCount').textContent = total + ' জনের';
     }
     const home = document.querySelector('.nav-btn[data-page="home"]');
-    if (home) home.classList.toggle('has-low', list.length > 0);
+    if (home) home.classList.toggle('has-low', total > 0);
     return list;
 }
 
@@ -4605,9 +4626,29 @@ function snoozeRemind(idx, itemIdx, mode) {
     openRemindList();
 }
 
+// কাস্টমারের নির্দিষ্ট-তারিখ রিমাইন্ডার স্নুজ/মুছে ফেলা (mode: 1/3/7 দিন পরে, বা 'stop' = একদম মুছে ফেলা)
+function snoozeCusRemind(idx, remindId, mode) {
+    const c = appData.customers[idx];
+    if (!c || !Array.isArray(c.dateRemind)) return;
+    if (mode === 'stop') {
+        c.dateRemind = c.dateRemind.filter(r => r.id !== remindId);
+    } else {
+        const r = c.dateRemind.find(x => x.id === remindId);
+        if (!r) return;
+        const n = +mode || 7, d = new Date(todayLocal() + 'T00:00:00');
+        d.setDate(d.getDate() + n);
+        r.date = ymd(d);
+    }
+    save();
+    updateRemindBar();
+    openRemindList();
+    if (document.getElementById('remindCusModal') && REMIND_CUS_IDX === idx) renderRemindCusList();
+}
+
 function openRemindList() {
     const list = Calc.dueReminders(appData, todayLocal());
-    let h = list.length ? '' : '<p style="text-align:center;color:#64748b;padding:20px;font-style:italic">এখন কারো মনে করানোর সময় হয়নি।</p>';
+    const list2 = Calc.dateReminders(appData, todayLocal());
+    let h = (list.length + list2.length) ? '' : '<p style="text-align:center;color:#64748b;padding:20px;font-style:italic">এখন কারো মনে করানোর সময় হয়নি।</p>';
     list.forEach(r => {
         const msg = docGen(() => `${appData.shop.name ? '🏪 ' + appData.shop.name + '\n' : ''}\nপ্রিয় ${r.name},\nআপনি শেষবার ${r.item} নিয়েছিলেন ${r.last} তারিখে (${r.days} দিন আগে)। দরকার হলে জানাবেন। ধন্যবাদ 🙏`);
         const wa = 'https://wa.me/' + String(r.phone).replace(/[^0-9]/g, '') + '?text=' + encodeURIComponent(msg);
@@ -4615,8 +4656,47 @@ function openRemindList() {
             `<div class="rm-actions"><button onclick="snoozeRemind(${r.idx}, ${r.itemIdx}, 1)">🔕 ১ দিন পরে</button><button onclick="snoozeRemind(${r.idx}, ${r.itemIdx}, 3)">🔕 ৩ দিন পরে</button><button onclick="snoozeRemind(${r.idx}, ${r.itemIdx}, 7)">🔕 ৭ দিন পরে</button><button onclick="snoozeRemind(${r.idx}, ${r.itemIdx}, 'stop')">✖ আর মনে করিও না</button></div></div>` +
             `<a class="rm-wa" href="${wa}" target="_blank">💬</a></div>`;
     });
+    list2.forEach(r => {
+        const wa = 'https://wa.me/' + String(r.phone).replace(/[^0-9]/g, '') + '?text=' + encodeURIComponent(`প্রিয় ${r.name},\n${r.note || 'আপনার সাথে যোগাযোগের কথা ছিল।'} ধন্যবাদ 🙏`);
+        h += `<div class="rm-item"><div class="rm-main"><b>${escapeHtml(r.name)}</b> <span class="rm-tag cus">🔔 কাস্টমার</span><div class="rm-sub">${escapeHtml(r.note || 'রিমাইন্ডার')} · ${escapeHtml(shortDateLabel(r.date))}</div>` +
+            `<div class="rm-actions"><button onclick="snoozeCusRemind(${r.idx}, '${escapeHtml(r.remindId)}', 1)">🔕 ১ দিন পরে</button><button onclick="snoozeCusRemind(${r.idx}, '${escapeHtml(r.remindId)}', 3)">🔕 ৩ দিন পরে</button><button onclick="snoozeCusRemind(${r.idx}, '${escapeHtml(r.remindId)}', 7)">🔕 ৭ দিন পরে</button><button onclick="snoozeCusRemind(${r.idx}, '${escapeHtml(r.remindId)}', 'stop')">✅ হয়ে গেছে</button></div></div>` +
+            `<a class="rm-wa" href="${wa}" target="_blank">💬</a></div>`;
+    });
     document.getElementById('remindBody').innerHTML = h;
     openModal('remindModal');
+}
+
+// ---------- কাস্টমারের নিজের রিমাইন্ডার (নির্দিষ্ট তারিখ) সেট করার মডাল ----------
+let REMIND_CUS_IDX = null;
+function openRemindCusModal(idx) {
+    const c = appData.customers[idx]; if (!c) return;
+    REMIND_CUS_IDX = idx;
+    document.getElementById('remindCusName').textContent = c.name;
+    document.getElementById('remindCusDate').value = todayLocal();
+    document.getElementById('remindCusNote').value = '';
+    renderRemindCusList();
+    openModal('remindCusModal');
+}
+function renderRemindCusList() {
+    const c = appData.customers[REMIND_CUS_IDX];
+    const box = document.getElementById('remindCusList'); if (!box) return;
+    const list = (c && c.dateRemind || []).slice().sort((a, b) => a.date < b.date ? -1 : 1);
+    box.innerHTML = list.length ? list.map(r =>
+        `<div class="cr-item"><span class="cr-date">${escapeHtml(shortDateLabel(r.date))}</span><span class="cr-note">${escapeHtml(r.note || 'রিমাইন্ডার')}</span><button onclick="snoozeCusRemind(${REMIND_CUS_IDX}, '${escapeHtml(r.id)}', 'stop')">✖</button></div>`
+    ).join('') : '<p style="text-align:center;color:#94a3b8;font-size:12px;margin:6px 0">কোনো রিমাইন্ডার নেই</p>';
+}
+function addCusRemind() {
+    const c = appData.customers[REMIND_CUS_IDX]; if (!c) return;
+    const date = document.getElementById('remindCusDate').value;
+    if (!date) return alert('তারিখ বাছুন');
+    const note = document.getElementById('remindCusNote').value.trim();
+    if (!Array.isArray(c.dateRemind)) c.dateRemind = [];
+    c.dateRemind.push({ id: uid(), date, note });
+    save();
+    document.getElementById('remindCusNote').value = '';
+    renderRemindCusList();
+    updateRemindBar();
+    show();
 }
 
 // ================== 11. স্টক ==================
