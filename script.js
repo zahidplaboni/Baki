@@ -1237,6 +1237,8 @@ function openMainApp() {
     setTimeout(bulkResume, 700);
     setTimeout(backupRemind, 1200);
     setTimeout(cbAuto, 9000);
+    // কাস্টমার রিমাইন্ডারের ফোন-নোটিফিকেশন চালু করা (শুধু মালিক, শুধু APK-তে কাজ করে) — পারমিশন চাইবে ও ব্যাকগ্রাউন্ড চেকার চালু করবে
+    if (isOwner()) try { if (window.AndroidApp && AndroidApp.enableReminderNotify) AndroidApp.enableReminderNotify(); } catch (e) {}
 }
 
 function updateUserAvatar() {
@@ -3118,6 +3120,7 @@ function show(dataToRender) {
     updateLowBadge();
     updateRemindBar();
     pushWidgetData();
+    pushReminderData();
 
     if (dataToRender.length === 0) {
         container.innerHTML = '<p style="text-align:center; color:#64748b; padding:20px; background:#fff; border-radius:14px;">কোনো কাস্টমার নেই</p>';
@@ -3972,6 +3975,15 @@ function pushWidgetData() {
         );
     } catch (e) {}
 }
+// কাস্টমারের নির্দিষ্ট-তারিখ রিমাইন্ডার নেটিভ অ্যান্ড্রয়েডে পাঠানো হয় — অ্যাপ বন্ধ থাকলেও ফোনে নোটিফিকেশন দেখানোর জন্য (শুধু APK-তে কাজ করে)
+function pushReminderData() {
+    try {
+        if (!window.AndroidApp || !AndroidApp.updateReminders) return;
+        const list = Calc.dateReminders(appData, todayLocal());
+        const arr = list.map(r => ({ id: r.idx + '_' + r.remindId, name: r.name, note: r.note, date: r.date }));
+        AndroidApp.updateReminders(JSON.stringify(arr));
+    } catch (e) {}
+}
 const TICKER_IDLE_MS = 2 * 60 * 60 * 1000; // শেষ এন্ট্রির পর এতক্ষণ কিছু না হলে আবার মনে করিয়ে দেবে
 function updateTodayTicker() {
     const bar = document.getElementById('homeTicker'); if (!bar) return;
@@ -4641,6 +4653,7 @@ function snoozeCusRemind(idx, remindId, mode) {
     }
     save();
     updateRemindBar();
+    pushReminderData();
     openRemindList();
     if (document.getElementById('remindCusModal') && REMIND_CUS_IDX === idx) renderRemindCusList();
 }
@@ -6004,7 +6017,7 @@ function boot() {
     setupKeyboardFix();
     cloudInit();
     // শুধু নতুন এন্ট্রি/পেমেন্ট হলেই না, সময় পার হয়ে গেলেও (২ ঘণ্টা নিষ্ক্রিয়) যাতে রিমাইন্ডারটা নিজে থেকে আবার দেখা যায়
-    setInterval(function() { try { updateTodayTicker(); pushWidgetData(); } catch (e) {} }, 60 * 1000);
+    setInterval(function() { try { updateTodayTicker(); pushWidgetData(); pushReminderData(); } catch (e) {} }, 60 * 1000);
 }
 boot();
 
