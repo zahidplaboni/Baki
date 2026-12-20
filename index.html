@@ -401,6 +401,7 @@
             <div class="section" id="itemFinderSec">
                 <div class="section-title"><span class="st-icon">📦</span> আইটেম অনুযায়ী এখন কে বাকি</div>
                 <div class="if-search"><span>🔍</span><input type="text" id="itemSearch" placeholder="আইটেম খুঁজুন…" oninput="ITEM_Q=this.value;renderItemFinder()" autocomplete="off"></div>
+                <div class="if-date-row" id="ifdDateRow"><span>📅</span><input type="date" id="ifdDate" oninput="ITEM_DATE=this.value;renderItemFinder()"><button class="if-date-clear" id="ifdDateClear" style="display:none" onclick="clearItemDate()">✖</button></div>
                 <div class="if-chips" id="ifdChips"></div>
                 <div id="itemResults"></div>
             </div>

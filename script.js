@@ -4079,7 +4079,8 @@ function renderSales() {
 
 // ---------- রিপোর্ট: আইটেম অনুযায়ী কে নিয়েছে ----------
 const ITEM_SEL = new Set(), ITEM_OPEN = new Set();
-let ITEM_Q = '', ITEM_NAMES = [];
+let ITEM_Q = '', ITEM_NAMES = [], ITEM_DATE = '';
+function clearItemDate() { ITEM_DATE = ''; const el = document.getElementById('ifdDate'); if (el) el.value = ''; renderItemFinder(); }
 function itemEntries() {
     const m = {};
     appData.customers.forEach(c => {
@@ -4120,20 +4121,69 @@ function itemDueMap(name) {
     Object.keys(by).forEach(k => { by[k].due = Calc.r2(Math.min(by[k].due, tot[k])); by[k].cap = tot[k]; });
     return by;
 }
+// আইটেম ও নির্দিষ্ট তারিখ ধরে: ওই দিন কারা কারা নিয়েছে (বাকি/নগদ যাই হোক)
+function itemDateMap(name, date) {
+    const by = {};
+    viewerRows(name).filter(r => r.dt === date).forEach(r => {
+        const k = r.c.id || r.c.name;
+        const o = by[k] = by[k] || { c: r.c, qty: 0, amt: 0, due: 0, cash: 0, rows: [] };
+        o.qty = Calc.r2(o.qty + (r.qty || 0));
+        o.amt = Calc.r2(o.amt + (r.amt || 0));
+        o.due = Calc.r2(o.due + (r.due || 0));
+        if (r.cash) o.cash = Calc.r2(o.cash + (r.amt || 0));
+        o.rows.push(Object.assign({ item: name }, r));
+    });
+    return by;
+}
 function renderItemFinder() {
     const chipsEl = document.getElementById('ifdChips'), resEl = document.getElementById('itemResults');
     if (!chipsEl || !resEl) return;
-    const en = LANG === 'en', m = itemEntries();
+    const en = LANG === 'en', m = itemEntries(), byDate = !!ITEM_DATE;
     const all = Object.keys(m);
-    const dm = {}; all.forEach(n => { dm[n] = itemDueMap(n); });
+    const dm = {}; all.forEach(n => { dm[n] = byDate ? itemDateMap(n, ITEM_DATE) : itemDueMap(n); });
     all.sort((a, b) => Object.keys(dm[b]).length - Object.keys(dm[a]).length || a.localeCompare(b));
     [...ITEM_SEL].forEach(n => { if (!m[n]) ITEM_SEL.delete(n); });
     ITEM_NAMES = all;
     const q = ITEM_Q.trim().toLowerCase();
+    const dateClearBtn = document.getElementById('ifdDateClear'), dateRowEl = document.getElementById('ifdDateRow');
+    if (dateClearBtn) dateClearBtn.style.display = byDate ? '' : 'none';
+    if (dateRowEl) dateRowEl.classList.toggle('on', byDate);
     if (!all.length) { chipsEl.innerHTML = '<div class="if-empty">' + (en ? 'No sales yet' : 'এখনো কোনো বিক্রি নেই') + '</div>'; resEl.innerHTML = ''; return; }
     chipsEl.innerHTML = all.map((n, i) => (!q || n.toLowerCase().includes(q) || ITEM_SEL.has(n)) ?
         `<button class="if-chip${ITEM_SEL.has(n) ? ' on' : ''}${Object.keys(dm[n]).length ? '' : ' zero'}" onclick="toggleItemSel(${i})">${ITEM_SEL.has(n) ? '✔ ' : ''}${escapeHtml(n)} <em>${Object.keys(dm[n]).length}</em></button>` : '').join('');
-    if (!ITEM_SEL.size) { resEl.innerHTML = '<div class="if-hint">' + (en ? 'Tick one or more items to see who still owes' : 'এক বা একাধিক আইটেমে টিক দিন, এখন কে কে বাকি আছে দেখাবে') + '<br><small>' + (en ? 'The number on each item = customers who owe it now' : 'আইটেমের পাশের সংখ্যা = এখন যতজন বাকি আছে') + '</small></div>'; return; }
+    if (!ITEM_SEL.size) {
+        resEl.innerHTML = byDate
+            ? '<div class="if-hint">' + (en ? 'Tick one or more items to see who took it on this date' : 'এক বা একাধিক আইটেমে টিক দিন, ওই তারিখে কারা নিয়েছে দেখাবে') + '</div>'
+            : '<div class="if-hint">' + (en ? 'Tick one or more items to see who still owes' : 'এক বা একাধিক আইটেমে টিক দিন, এখন কে কে বাকি আছে দেখাবে') + '<br><small>' + (en ? 'The number on each item = customers who owe it now' : 'আইটেমের পাশের সংখ্যা = এখন যতজন বাকি আছে') + '</small></div>';
+        return;
+    }
+    const names = [...ITEM_SEL].map(escapeHtml).join(', ');
+    if (byDate) {
+        const by = {};
+        ITEM_SEL.forEach(n => Object.values(dm[n]).forEach(g => {
+            const k = g.c.id || g.c.name, o = by[k] = by[k] || { c: g.c, qty: 0, amt: 0, due: 0, cash: 0, rows: [] };
+            o.qty = Calc.r2(o.qty + g.qty); o.amt = Calc.r2(o.amt + g.amt); o.due = Calc.r2(o.due + g.due); o.cash = Calc.r2(o.cash + g.cash);
+            g.rows.forEach(r => o.rows.push(r));
+        }));
+        const groups = Object.values(by).sort((a, b) => b.amt - a.amt);
+        const totalAmt = Calc.r2(groups.reduce((s, g) => s + g.amt, 0));
+        const dLabel = shortDateLabel(ITEM_DATE);
+        resEl.innerHTML = `<div class="if-res"><div class="if-rh"><span>✔ ${names} • 📅 ${escapeHtml(dLabel)}</span><button onclick="clearItemSel()">${en ? 'Clear' : 'মুছুন'}</button></div>
+            <div class="if-sum"><b>${groups.length}</b> ${en ? 'customers took it that day' : 'জন ওই দিন নিয়েছে'} • ${en ? 'Total amount' : 'মোট পরিমাণ'} <b style="color:var(--primary)">${totalAmt} ৳</b></div>` +
+            (groups.length ? groups.map(g => {
+                const ck = String(g.c.id || g.c.name).replace(/'/g, "\\'"), open = ITEM_OPEN.has(g.c.id || g.c.name);
+                const multi = ITEM_SEL.size > 1;
+                const tag = g.due > 0.001 && g.cash > 0.001 ? ('<span class="badge-note mix">' + (en ? 'Mixed' : 'মিশ্র') + '</span>')
+                    : g.due > 0.001 ? ('<span class="badge-note due">' + (en ? 'Due' : 'বাকি') + '</span>')
+                    : ('<span class="badge-note cash">' + (en ? 'Cash' : 'নগদ') + '</span>');
+                const qtyTxt = g.rows.reduce((s, r) => s + (r.qty || 0), 0);
+                const det = open ? `<div class="if-det">${g.rows.map(r => `<div><span>${multi ? escapeHtml(r.item) + ' ' : ''}${entryTimeStr(r) ? '<small class="dt-time">' + escapeHtml(entryTimeStr(r)) + '</small>' : ''}</span><span>${r.qty ? Calc.r2(r.qty) + ' ' : ''}</span><span>${Calc.r2(r.amt)} ৳${r.due > 0.001 ? ' <small style="color:#dc2626">(' + (en ? 'due ' : 'বাকি ') + Calc.r2(r.due) + ')</small>' : ''}</span></div>`).join('')}</div>` : '';
+                return `<div class="if-row" onclick="toggleItemRows('${ck}')"><div class="cav sm">${avatarHtml(g.c)}</div>
+                    <div class="if-mid"><div class="if-name" onclick="openCustFromReport('${ck}', event)">${escapeHtml(g.c.name)} <i>↗</i></div><small>${qtyTxt ? Calc.r2(qtyTxt) + ' ' : ''}${tag}</small></div>
+                    <b style="color:${g.due > 0.001 ? '#dc2626' : '#16a34a'}">${g.amt} ৳</b><span class="if-go">${open ? '▾' : '›'}</span></div>${det}`;
+            }).join('') : '<div class="if-hint">' + (en ? '🤷 Nobody took this item on this date' : '🤷 এই দিন এই আইটেম কেউ নেয়নি') + '</div>') + '</div>';
+        return;
+    }
     const by = {};
     ITEM_SEL.forEach(n => Object.values(dm[n]).forEach(g => {
         const k = g.c.id || g.c.name, o = by[k] = by[k] || { c: g.c, due: 0, rows: [], cap: g.cap };
@@ -4142,7 +4192,6 @@ function renderItemFinder() {
     Object.values(by).forEach(o => { o.due = Calc.r2(Math.min(o.due, o.cap)); o.old = o.rows.reduce((a, r) => (!a || (r.dt && r.dt < a)) ? r.dt : a, ''); });
     const groups = Object.values(by).filter(g => g.due > 0).sort((a, b) => b.due - a.due);
     const total = Calc.r2(groups.reduce((s, g) => s + g.due, 0));
-    const names = [...ITEM_SEL].map(escapeHtml).join(', ');
     resEl.innerHTML = `<div class="if-res"><div class="if-rh"><span>✔ ${names}</span><button onclick="clearItemSel()">${en ? 'Clear' : 'মুছুন'}</button></div>
         <div class="if-sum"><b>${groups.length}</b> ${en ? 'customers owe now' : 'জন এখন বাকি আছে'} • ${en ? 'Total due' : 'মোট বাকি'} <b style="color:#dc2626">${total} ৳</b></div>` +
         (groups.length ? groups.map(g => {
