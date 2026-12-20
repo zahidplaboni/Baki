@@ -11,6 +11,8 @@ const I18N_RULES = [
     [/^(\d+)\s*জন$/, '$1 customers']
 ];
 Object.assign(EN_DICT, {"ইংরেজি নাম":"English name","— যারা বাংলা পড়েন না, তারা এটাই দেখবেন (ঐচ্ছিক)":"— shown to those who don't read Bengali (optional)","আদায় হয়েছে":"Collected","আদায় বাকি":"Still to collect","আইটেম অনুযায়ী এখন কে বাকি":"Who owes which item now","আইটেম খুঁজুন…":"Search item…"});
+// কাস্টমারের নির্দিষ্ট-তারিখ রিমাইন্ডার ফিচারের অনুবাদ
+Object.assign(EN_DICT, {"🔔 রিমাইন্ডার":"🔔 Reminder","🔔 রিমাইন্ডার —":"🔔 Reminder —","নির্দিষ্ট তারিখে এই কাস্টমারের কথা হোম স্ক্রিনের 🔔 তালিকায় মনে করিয়ে দেবে।":"Will remind you about this customer in the home screen 🔔 list on the chosen date.","নোট (ঐচ্ছিক) — যেমন: চেক আসবে":"Note (optional) — e.g. a cheque is coming","চলতি রিমাইন্ডার":"Current reminders","কোনো রিমাইন্ডার নেই":"No reminders yet","🔔 কাস্টমার":"🔔 Customer","✅ হয়ে গেছে":"✅ Done","রিমাইন্ডার":"Reminder"});
 Object.assign(EN_DICT, {"বারকোড": "Barcode", "— স্ক্যান করলে বিক্রির সময় আইটেম ও দাম নিজে বসবে (ঐচ্ছিক)": "— scan it while selling and the item and price fill in by themselves (optional)", "বারকোড নম্বর": "Barcode number", "স্ক্যান": "Scan", "বারকোড স্ক্যান": "Barcode scan", "বারকোডটা ফ্রেমের ভিতরে ধরুন": "Hold the barcode inside the frame", "লাইট": "Light", "অথবা বারকোড নম্বর লিখুন": "Or type the barcode number", "ঠিক আছে": "OK", "এই ডিভাইসে ক্যামেরা চালু করা যাচ্ছে না — নিচে নম্বর লিখুন": "Camera can't be started here — type the number below", "ক্যামেরার অনুমতি পাওয়া যায়নি — নিচে নম্বর লিখুন": "Camera permission not granted — type the number below", "বারকোড নম্বর লিখুন": "Enter the barcode number", "নতুন বারকোড": "New barcode", "এই বারকোড কোনো আইটেমে নেই। কোন আইটেমের বারকোড এটা?": "This barcode isn't linked to any item. Which item is it?", "বারকোড যুক্ত করুন": "Link barcode", "এই বারকোড কোনো আইটেমে যুক্ত নেই। মালিককে বলুন আইটেমে বারকোড যোগ করতে।": "This barcode isn't linked to any item. Ask the owner to add it to the item.", "এই বারকোড কোনো আইটেমে যুক্ত নেই, আর বারকোড ছাড়া কোনো আইটেমও নেই।": "This barcode isn't linked to any item, and there is no item without a barcode."});
 I18N_RULES.push([/^❌ এই বারকোড আগে থেকেই "(.+)" আইটেমে আছে$/, '❌ This barcode is already on the item "$1"']);
 Object.assign(EN_DICT, {"পাস্টেল ক্লে":"Pastel Clay"});
@@ -58,7 +60,8 @@ const I18N_SUBS = [
     [/ — কম আছে/g, ' — running low'],
     [/ সংখ্যা$/g, ' qty'],
     [/মোট আদায় হয়েছে/g, 'Total collected'],
-    [/বিস্তারিত/g, 'Details']
+    [/বিস্তারিত/g, 'Details'],
+    [/রিমাইন্ডার/g, 'Reminder']
 ];
 
 I18N_RULES.push(
@@ -4652,9 +4655,9 @@ function snoozeCusRemind(idx, remindId, mode) {
         r.date = ymd(d);
     }
     save();
-    updateRemindBar();
-    pushReminderData();
-    openRemindList();
+    show();   // কার্ডের ব্যাজ ও হোম তালিকা তাৎক্ষণিক রিফ্রেশ হওয়ার জন্য (ভেতরেই updateRemindBar/pushReminderData কল হয়)
+    const rm = document.getElementById('remindModal');
+    if (rm && rm.classList.contains('active')) openRemindList();   // হোমের 🔔 লিস্ট আগে থেকে খোলা থাকলে সেটার কনটেন্ট রিফ্রেশ করা, নতুন করে খোলা নয়
     if (document.getElementById('remindCusModal') && REMIND_CUS_IDX === idx) renderRemindCusList();
 }
 
