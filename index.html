@@ -492,6 +492,9 @@
         <button class="nav-btn" data-page="settings" onclick="switchPage('settings', this)"><span class="nav-icon"><svg class="n3d" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="ngG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cbd5e1"/><stop offset="1" stop-color="#64748b"/></linearGradient><radialGradient id="ngH" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#e2e8f0"/><stop offset="1" stop-color="#475569"/></radialGradient></defs><ellipse cx="24" cy="45" rx="15" ry="2.4" fill="#000" opacity=".2"/><g fill="url(#ngG)"><rect x="21" y="3" width="6" height="9" rx="2" transform="rotate(0 24 24)"/><rect x="21" y="3" width="6" height="9" rx="2" transform="rotate(45 24 24)"/><rect x="21" y="3" width="6" height="9" rx="2" transform="rotate(90 24 24)"/><rect x="21" y="3" width="6" height="9" rx="2" transform="rotate(135 24 24)"/><rect x="21" y="3" width="6" height="9" rx="2" transform="rotate(180 24 24)"/><rect x="21" y="3" width="6" height="9" rx="2" transform="rotate(225 24 24)"/><rect x="21" y="3" width="6" height="9" rx="2" transform="rotate(270 24 24)"/><rect x="21" y="3" width="6" height="9" rx="2" transform="rotate(315 24 24)"/><circle cx="24" cy="24" r="14.5"/></g><circle cx="24" cy="24" r="14.5" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.2"/><circle cx="24" cy="24" r="6.2" fill="#f1f5f9"/><circle cx="24" cy="24" r="6.2" fill="url(#ngH)" opacity=".55"/><circle cx="24" cy="24" r="3.4" fill="#334155"/><path d="M14 17 Q18 11 25 11" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/></svg></span><span class="nav-label">সেটিংস</span></button>
     </nav>
 
+    <div id="qlHint" class="ql-hint" style="display:none">চেপে ধরে অ্যাপ বদলান</div>
+    <div id="qlFab" class="ql-fab" style="display:none" title="কুইক-লঞ্চ" onpointerdown="qlPressStart()" onpointerup="qlPressEnd()" onpointerleave="qlPressCancel()" oncontextmenu="return false">💬</div>
+
     <div id="kbSpacer"></div>
 </div>
 <!-- HIDDEN INPUTS -->
@@ -1129,6 +1132,23 @@
             <div class="modal-actions">
                 <button class="modal-btn cancel" onclick="clearRechargeApp()">বাছা মুছুন</button>
                 <button class="modal-btn confirm" onclick="closeModal('rechargeAppModal')">বন্ধ</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="quickLaunchModal">
+    <div class="modal-card">
+        <div class="modal-header"><h4>💬 কুইক-লঞ্চ বাটন</h4></div>
+        <div class="modal-body">
+            <div id="qlCurrent" style="font-weight:800;font-size:13px;margin-bottom:8px"></div>
+            <input type="text" id="qlSearch" placeholder="অ্যাপের নাম খুঁজুন" oninput="renderQuickLaunchApps()" autocomplete="off">
+            <div id="qlList" class="rc-list"></div>
+        </div>
+        <div class="modal-footer">
+            <div class="modal-actions">
+                <button class="modal-btn cancel" onclick="hideQuickLaunchFab()">🚫 বাটন লুকিয়ে ফেলুন</button>
+                <button class="modal-btn confirm" onclick="closeModal('quickLaunchModal')">বন্ধ</button>
             </div>
         </div>
     </div>

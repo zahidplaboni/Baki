@@ -1242,6 +1242,7 @@ function openMainApp() {
     setTimeout(cbAuto, 9000);
     // কাস্টমার রিমাইন্ডারের ফোন-নোটিফিকেশন চালু করা (শুধু মালিক, শুধু APK-তে কাজ করে) — পারমিশন চাইবে ও ব্যাকগ্রাউন্ড চেকার চালু করবে
     if (isOwner()) try { if (window.AndroidApp && AndroidApp.enableReminderNotify) AndroidApp.enableReminderNotify(); } catch (e) {}
+    try { updateQuickLaunchFab(); } catch (e) {}
 }
 
 function updateUserAvatar() {
@@ -3124,6 +3125,7 @@ function show(dataToRender) {
     updateRemindBar();
     pushWidgetData();
     pushReminderData();
+    try { updateQuickLaunchFab(); } catch (e) {}
 
     if (dataToRender.length === 0) {
         container.innerHTML = '<p style="text-align:center; color:#64748b; padding:20px; background:#fff; border-radius:14px;">কোনো কাস্টমার নেই</p>';
@@ -6218,6 +6220,75 @@ function clearRechargeApp() {
     delete appData.rechargeApp;
     save();
     renderRechargeApps();
+}
+
+// ---------- 💬 কুইক-লঞ্চ ভাসমান বাটন (শুধু মালিক, APK-তে কাজ করে) ----------
+// সবসময় স্ক্রিনে থাকবে; সাধারণ চাপে বাছাই করা অ্যাপ খোলে, চেপে ধরলে অ্যাপ বাছা/লুকানোর মেনু আসে
+function updateQuickLaunchFab() {
+    const el = document.getElementById('qlFab');
+    if (!el) return;
+    if (!isOwner() || appData.quickLaunchHidden || !window.AndroidApp || !AndroidApp.openApp) { el.style.display = 'none'; return; }
+    el.style.display = 'flex';
+    maybeShowQlHint();
+}
+function maybeShowQlHint() {
+    const hint = document.getElementById('qlHint');
+    if (!hint) return;
+    let seen = false;
+    try { seen = localStorage.getItem('ql_hint_seen') === '1'; } catch (e) {}
+    if (seen) return;
+    hint.style.display = 'block';
+    setTimeout(() => { hint.style.display = 'none'; try { localStorage.setItem('ql_hint_seen', '1'); } catch (e) {} }, 4000);
+}
+let qlPressTimer = null, qlLongPressed = false;
+function qlPressStart() {
+    qlLongPressed = false;
+    clearTimeout(qlPressTimer);
+    qlPressTimer = setTimeout(() => { qlLongPressed = true; openQuickLaunchModal(); }, 500);
+}
+function qlPressCancel() { clearTimeout(qlPressTimer); }
+function qlPressEnd() {
+    clearTimeout(qlPressTimer);
+    if (!qlLongPressed) quickLaunchGo();
+}
+function quickLaunchGo() {
+    if (!isOwner()) return;
+    const app = appData.quickLaunch;
+    if (!window.AndroidApp || !AndroidApp.openApp) return alert('(এই সুবিধা শুধু APK অ্যাপে চলে)');
+    if (!app || !app.pkg) return openQuickLaunchModal();
+    if (!AndroidApp.openApp(app.pkg)) alert('"' + app.name + '" অ্যাপটি ফোনে পাওয়া যায়নি। চেপে ধরে আবার বাছুন।');
+}
+let qlApps = [];
+function openQuickLaunchModal() {
+    if (!window.AndroidApp || !AndroidApp.listApps) return alert('এই সুবিধা শুধু APK অ্যাপে চলে। ব্রাউজারে অ্যাপ বাছা যায় না।');
+    try { qlApps = JSON.parse(AndroidApp.listApps()).sort((a, b) => a.n.localeCompare(b.n)); } catch (e) { qlApps = []; }
+    const s = document.getElementById('qlSearch'); if (s) s.value = '';
+    renderQuickLaunchApps();
+    openModal('quickLaunchModal');
+}
+function renderQuickLaunchApps() {
+    const q = document.getElementById('qlSearch').value.trim().toLowerCase();
+    const cur = appData.quickLaunch && appData.quickLaunch.pkg;
+    const list = qlApps.filter(a => !q || a.n.toLowerCase().includes(q));
+    document.getElementById('qlCurrent').textContent = cur ? '✅ বাছা আছে: ' + appData.quickLaunch.name : 'এখনও কোনো অ্যাপ বাছা নেই';
+    document.getElementById('qlList').innerHTML = list.map(a =>
+        `<div class="rc-item${a.p === cur ? ' on' : ''}" onclick="pickQuickLaunchApp('${a.p.replace(/'/g, '')}')">${escapeHtml(a.n)}</div>`).join('') || '<div class="rc-empty">কিছু পাওয়া যায়নি</div>';
+}
+function pickQuickLaunchApp(pkg) {
+    const a = qlApps.find(x => x.p === pkg);
+    if (!a) return;
+    appData.quickLaunch = { name: a.n, pkg: a.p };
+    appData.quickLaunchHidden = false;
+    save();
+    closeModal('quickLaunchModal');
+    updateQuickLaunchFab();
+    alert('✅ কুইক-লঞ্চ অ্যাপ: ' + a.n);
+}
+function hideQuickLaunchFab() {
+    appData.quickLaunchHidden = true;
+    save();
+    closeModal('quickLaunchModal');
+    updateQuickLaunchFab();
 }
 
 
