@@ -6198,7 +6198,15 @@ function openRechargeApp() {
     try { rcApps = JSON.parse(AndroidApp.listApps()).sort((a, b) => a.n.localeCompare(b.n)); } catch (e) { rcApps = []; }
     document.getElementById('rcSearch').value = '';
     renderRechargeApps();
+    const qcb = document.getElementById('qlShowToggle');
+    if (qcb) qcb.checked = !appData.quickLaunchHidden;
     openModal('rechargeAppModal');
+}
+// সেটিংস → "রিচার্জ অ্যাপ বাছুন" মোডালের ভেতরের চেকবক্স দিয়ে কুইক-লঞ্চ বাটন দেখানো/লুকানো (নতুন সেটিংস-লাইন না বাড়িয়ে)
+function toggleQuickLaunchFab(checked) {
+    appData.quickLaunchHidden = !checked;
+    save();
+    updateQuickLaunchFab();
 }
 function renderRechargeApps() {
     const q = document.getElementById('rcSearch').value.trim().toLowerCase();
