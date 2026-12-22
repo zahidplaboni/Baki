@@ -6237,6 +6237,8 @@ function updateQuickLaunchFab() {
     if (!el) return;
     if (!isOwner() || appData.quickLaunchHidden || !window.AndroidApp || !AndroidApp.openApp) { el.style.display = 'none'; return; }
     el.style.display = 'flex';
+    const icon = appData.quickLaunch && appData.quickLaunch.icon;
+    el.innerHTML = icon ? `<img src="data:image/png;base64,${icon}" alt="">` : '💬';
     maybeShowQlHint();
 }
 function maybeShowQlHint() {
@@ -6287,6 +6289,7 @@ function pickQuickLaunchApp(pkg) {
     if (!a) return;
     appData.quickLaunch = { name: a.n, pkg: a.p };
     appData.quickLaunchHidden = false;
+    try { if (window.AndroidApp && AndroidApp.getAppIcon) { const b64 = AndroidApp.getAppIcon(a.p); if (b64) appData.quickLaunch.icon = b64; } } catch (e) {}
     save();
     closeModal('quickLaunchModal');
     updateQuickLaunchFab();
